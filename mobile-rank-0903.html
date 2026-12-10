@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모바일인덱스 매출 순위 TOP 45 플레이 기록 (9/3) — 여승호</title>
+<meta name="description" content="모바일인덱스 2026년 9월 3일 한국 모바일게임 매출 순위 TOP 45(구글 플레이·앱스토어)를 정리하고, 순위에 오른 게임을 하나씩 직접 플레이한 기록.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF; --bg-panel:#F5F7FA; --bg-panel-2:#E6EAF0;
+    --ink:#0A0D10; --ink-dim:#262C33; --ink-faint:#444E57;
+    --scale:#2563EB; --scale-dim:#1E3A8A; --gold:#1E3A8A;
+    --green:#0F6B45; --line:#C9D0D8;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif; font-weight:500; line-height:1.7;
+    overflow-x:hidden; word-break:keep-all; overflow-wrap:break-word;
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition-duration:0.01ms !important; scroll-behavior:auto !important; } }
+  ::selection{ background:#BFD3FB; color:var(--ink); }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--scale); outline-offset:3px; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 32px; }
+
+  .topbar{ border-bottom:1px solid var(--line); font-size:13.5px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; padding-top:18px; padding-bottom:18px; gap:16px; }
+  .topbar a{ color:var(--ink-dim); text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s, color .2s; }
+  .topbar a:hover{ color:var(--scale); border-color:var(--scale); }
+  .topbar .where{ color:var(--ink-faint); }
+
+  section{ padding:88px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  section.verdict{ padding:72px 0 80px; }
+
+  .eyebrow{ font-size:13.5px; color:var(--ink-dim); margin-bottom:26px; display:flex; align-items:center; gap:12px; }
+  .eyebrow .rule{ width:34px; height:1px; background:var(--scale); }
+  .verdict h1{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:clamp(34px, 6vw, 58px); line-height:1.14; letter-spacing:-0.01em; margin-bottom:28px; }
+  .lede{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:clamp(19px, 2.8vw, 25px); line-height:1.55; max-width:680px; margin-bottom:14px; }
+  .lede-sub{ font-size:15.5px; color:var(--ink-dim); max-width:600px; margin-bottom:44px; }
+
+  .stats{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .stat{ position:relative; background:var(--bg-panel); border:1px solid var(--line); padding:22px 20px 20px 24px; }
+  .stat::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg, var(--scale), var(--scale-dim)); }
+  .stat .n{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:34px; line-height:1; color:var(--scale-dim); }
+  .stat .n small{ font-size:15px; font-weight:700; margin-left:2px; }
+  .stat .k{ font-size:14.5px; color:var(--ink); margin-top:10px; }
+  .stat .d{ font-size:12.5px; color:var(--ink-faint); margin-top:2px; line-height:1.5; }
+  .source{ font-size:12.5px; color:var(--ink-faint); margin-top:16px; }
+
+  .section-grid{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:44px; }
+  .section-label{ font-size:14px; color:var(--ink-faint); padding-top:10px; }
+  .section-label .num{ display:block; font-family:'Nanum Myeongjo', serif; font-size:34px; line-height:1; margin-bottom:6px; }
+  .section-title{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:clamp(25px, 3.2vw, 32px); margin-bottom:14px; line-height:1.35; }
+  .section-lead{ font-size:15.5px; color:var(--ink-dim); max-width:600px; margin-bottom:30px; }
+
+  /* memo */
+  .memo{ list-style:none; }
+  .memo li{ position:relative; padding:14px 0 14px 22px; border-top:1px solid var(--line); font-size:15px; color:var(--ink-dim); }
+  .memo li:last-child{ border-bottom:1px solid var(--line); }
+  .memo li::before{ content:""; position:absolute; left:0; top:27px; width:9px; height:1px; background:var(--scale); }
+  .memo b{ color:var(--ink); font-weight:600; }
+
+  /* controls */
+  .controls{ display:flex; flex-direction:column; gap:14px; margin-bottom:22px; }
+  .tabs{ display:inline-flex; border:1.5px solid var(--scale-dim); align-self:flex-start; }
+  .tab{ font:600 14.5px 'Noto Sans KR', sans-serif; background:#fff; color:var(--scale-dim); border:0; padding:8px 20px; cursor:pointer; }
+  .tab + .tab{ border-left:1.5px solid var(--scale-dim); }
+  .tab[aria-pressed="true"]{ background:var(--scale-dim); color:#fff; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font:700 13.5px 'Noto Sans KR', sans-serif; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:99px; padding:5px 14px; cursor:pointer; }
+  .chip b{ font-weight:700; color:var(--ink-faint); margin-left:4px; }
+  .chip:hover{ border-color:var(--scale); }
+  .chip[aria-pressed="true"]{ background:var(--scale-dim); border-color:var(--scale-dim); color:#fff; }
+  .chip[aria-pressed="true"] b{ color:#fff; }
+  .chip:disabled{ color:var(--ink-faint); cursor:default; opacity:.55; }
+
+  /* rank list */
+  .list-head, .row > summary{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) 120px 168px 132px;
+    gap:14px; align-items:center;
+  }
+  .list-head{ font-size:12px; color:var(--ink-faint); padding:0 14px 10px; border-bottom:1.5px solid var(--ink); }
+  .row{ border-bottom:1px solid var(--line); }
+  .row > summary{ list-style:none; cursor:pointer; padding:14px; transition:background-color .15s; }
+  .row > summary::-webkit-details-marker{ display:none; }
+  .row > summary:hover{ background:var(--bg-panel); }
+  .row[open] > summary{ background:var(--bg-panel); }
+  .rk{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:21px; line-height:1; color:var(--ink); }
+  .row.top .rk{ color:var(--scale); }
+  .name{ font-size:15.5px; color:var(--ink); line-height:1.45; }
+  .name .both{ display:inline-block; font-size:11px; color:var(--green); border:1px solid var(--green); padding:0 6px; margin-left:6px; vertical-align:2px; white-space:nowrap; }
+  .grp{ font-size:12px; color:var(--gold); border:1px solid var(--line); padding:2px 9px; justify-self:start; white-space:nowrap; background:#fff; }
+  .play{ font-size:13px; color:var(--ink-dim); line-height:1.45; }
+  .play b{ display:block; color:var(--ink); font-weight:500; font-size:13.5px; }
+  .lv{ font-size:13px; color:var(--ink-dim); line-height:1.45; }
+  .detail{ padding:4px 14px 22px 72px; background:var(--bg-panel); }
+  .detail dl{ display:grid; grid-template-columns:64px 1fr; gap:6px 14px; font-size:14.5px; max-width:680px; }
+  .detail dt{ color:var(--ink-faint); font-size:12.5px; padding-top:2px; }
+  .detail dd{ color:var(--ink-dim); }
+  .m-only{ display:none; }
+  .empty{ padding:22px 14px; color:var(--ink-dim); font-size:14.5px; }
+  .hint{ font-size:12.5px; color:var(--ink-faint); margin-top:14px; }
+
+  footer{ padding:32px 0 48px; font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--line); }
+  .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  @media (max-width:860px){
+    .stats{ grid-template-columns:1fr 1fr; }
+    .section-grid{ grid-template-columns:1fr; gap:16px; }
+    .section-label{ display:flex; align-items:center; gap:12px; padding-top:0; }
+    .section-label .num{ margin-bottom:0; }
+  }
+  @media (max-width:680px){
+    .wrap{ padding:0 20px; }
+    section{ padding:60px 0; }
+    section.verdict{ padding:50px 0 60px; }
+    .topbar .where{ display:none; }
+    .list-head{ display:none; }
+    .row > summary{ grid-template-columns:36px minmax(0,1fr); gap:4px 12px; padding:14px 8px; }
+    .row > summary .grp{ grid-column:2; }
+    .row > summary .play, .row > summary .lv{ display:none; }
+    .m-only{ display:block; font-size:12.5px; color:var(--ink-faint); grid-column:2; }
+    .detail{ padding:4px 8px 20px 56px; }
+    .detail dl{ grid-template-columns:1fr; gap:0; }
+    .detail dt{ margin-top:8px; }
+  }
+  @media (max-width:400px){ .stats{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="이동">
+    <div class="wrap">
+      <a href="index.html#project">포트폴리오로 돌아가기</a>
+      <span class="where">프로젝트 / 매출 순위 TOP 45 플레이 기록</span>
+    </div>
+  </nav>
+
+  <main>
+
+  <section class="verdict">
+    <div class="wrap">
+      <div class="eyebrow"><span class="rule"></span>순위 데이터 · 플레이 기록</div>
+      <h1>매출 순위 TOP 45,<br>전부 직접 해 보기</h1>
+      <p class="lede">2026년 9월 3일 모바일인덱스 한국 매출 순위에 오른 게임을 정리하고, 하루에 한 게임씩 플레이하며 장르와 특징을 기록했습니다.</p>
+      <p class="lede-sub">구글 플레이와 앱스토어 TOP 45를 모두 다룹니다. 두 스토어에 함께 오른 게임은 한 번만 플레이하고 같은 기록을 적었습니다.</p>
+
+      <div class="stats" id="stats"></div>
+      <p class="source">자료: 모바일인덱스 실시간 순위(mobileindex.com), 2026-09-03 기준 국내 모바일게임 매출 순위 · 스크린샷 수기 정리</p>
+    </div>
+  </section>
+
+  <section id="memo">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">01</span>순위 메모</div>
+      <div>
+        <h2 class="section-title">9월 3일 순위에서 눈에 띈 것</h2>
+        <p class="section-lead">순위표를 옮겨 적으며 남긴 메모입니다. 어떤 회사와 장르가 상위권을 차지하는지 중심으로 봤습니다.</p>
+        <ul class="memo" id="memo-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranks">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">02</span>순위 · 기록</div>
+      <div>
+        <h2 class="section-title">TOP 45 플레이 기록</h2>
+        <p class="section-lead">게임을 누르면 장르와 게임 설명이 펼쳐집니다. 장르 버튼으로 원하는 장르만 볼 수 있습니다.</p>
+
+        <div class="controls">
+          <div class="tabs" role="group" aria-label="스토어 선택">
+            <button type="button" class="tab" data-store="google" aria-pressed="true">Google Play</button>
+            <button type="button" class="tab" data-store="app" aria-pressed="false">App Store</button>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="장르 선택"></div>
+        </div>
+
+        <div class="list-head" aria-hidden="true">
+          <span>순위</span><span>게임</span><span>장르</span><span>플레이</span><span>레벨(티어)</span>
+        </div>
+        <div id="list"></div>
+        <p class="hint">순위는 원본 표기를 그대로 옮겼습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>여승호 · ysh07081720@gmail.com</span>
+      <span>모바일인덱스 순위 자료 기반 비공식 개인 기록</span>
+    </div>
+  </footer>
+
+<script>
+const DATA = {"google":[{"rank":1,"title":"제우스: 오만의 신","period":"2026.09.10 1시간31분","level":"16레벨","genre":"MMORPG (리니지라이크)","desc":"그리스 로마 신화 세계관을 바탕으로 캐릭터를 성장시키고 길드원들과 함께 경쟁 및 전투를 즐기는 모바일·PC 게임입니다."},{"rank":2,"title":"리니지M","period":"2026.09.11 2시간41분","level":"26레벨","genre":"MMORPG (리니지라이크)","desc":"리니지M의 성공은 구매력이 확실한 코어 유저층의 향수를 자극하고 강력한 경쟁 및 커뮤니티(혈맹) 시스템과 결합된 고효율 과금 모델(BM)을 모바일 환경에 성공적으로 이식한 결과라고 볼 수 있다생각합니다."},{"rank":3,"title":"SOL: enchant","period":"2026.09.12 1시간50분","level":"25레벨","genre":"MMORPG / (리니지라이크)","desc":"솔: 인챈트 의 성공은 정통 리니지라이크의 탄탄한 문법 위에 유저가 직접 서버를 주무르는 \u0027신권\u0027 시스템과 완전 자율 경제를 결합해 기존 하드코어 유저들에게 신선한 권력의 재미를 선사한 점에서 기인합니다."},{"rank":4,"title":"WOS: 화이트아웃 서바이벌","period":"2026.09.13 1시간10분","level":"7레벨","genre":"화이트아웃 서바이벌 은 장르적으로 생존 요소가 가미된 모바일 4X 전략 시뮬레이션입니다.","desc":"화이트아웃 서바이벌의 성공은 혹한기 생존이라는 매력적이고 직관적인 테마 위에 대중적인 성장의 재미를 입히고 강력한 연맹 커뮤니티와 정교한 글로벌 라이브 서비스를 결합한 결과라고 볼 수 있습니다."},{"rank":5,"title":"킹샷:Kingshot","period":"2026.09.14 1시간","level":"5레벨","genre":"전략 시뮬레이션및 타워 디펜스결합 장르의 모바일 게임입니다.","desc":"킹샷은 중세 판타지 배경 위에 도시 건설 생존 디펜스 그리고 전 세계 유저들과 경쟁하는 전략 시뮬레이션 요소를 짜임새 있게 버무려낸 모바일 생존 전략 게임입니다."},{"rank":6,"title":"오딘: 발할라 라이징","period":"2026.09.15 2시간31분","level":"23레벨","genre":"MMORPG (리니지라이크)","desc":"오딘: 발할라 라이징의 성공은 기존 하드코어 MMORPG의 검증된 문법 위에 북유럽 신화라는 매력적인 세계관과 언리얼 엔진 기반의 최고급 그래픽 그리고 입체적인 오픈월드 탐험 요소를 성공적으로 결합한 결과라고 볼 수 있습니다"},{"rank":7,"title":"메이플 키우기","period":"2026.09.16 1시간25분","level":"16레벨","genre":"MMORPG","desc":"메이플 스토리는 동작 PC메이플스토리를 모바일 버전으로 만든 게임 이면서 옜날 2017년대쯤의 감성을 느낄수있습니다."},{"rank":8,"title":"이클립스: 더 어웨이크닝","period":"2026.09.17 2시간25분","level":"17","genre":"MMORPG / 리니지라이크","desc":"두 가지 스킬을 융합해 새로운 전략을 만드는 **스킬 융합**, 다양한 **권능 조합**, 그리고 10분 동안 가볍게 즐기는 10vs10 RvR 매칭 등이 특징입니다"},{"rank":9,"title":"로블록스 (Roblox)","period":"2026.09.18 1시간50분","level":"레벨이나 랭크는 존재 하지 않습니다","genre":"샌드박스","desc":"전 세계 친구들과 아바타를 꾸미고 채팅하며 함께 게임을 즐길 수 있는 강력한 커뮤니티 기능을 제공합니다."},{"rank":10,"title":"가십하버: 합성 \u0026 스토리 게임","period":"2026.09.19 1시간32분","level":"4레벨","genre":"퍼즐 / 스토리","desc":"같은 아이템을 드래그해서 합치는 방식으로 도구를 만들, 이를 통해 주인공 \u0027퀸\u0027의 카페를 수리하며 주변 인물들의 숨겨진 비밀과 스캔들을 파헤치는 시나리오 중심의 게임입니다."},{"rank":11,"title":"로얄 매치 Royal Match","period":"2026.09.20 1시간57분","level":"30~50스테이지","genre":"매치 3 퍼즐","desc":"왕실을 배경으로 같은 색상의 블록을 3개 이상 맞춰 터뜨리는 클래식한 매치 3 퍼즐 게임입니다. 광고가 없고 속도감 있는 연출과 폭탄 아이템 조합이 특징입니다."},{"rank":12,"title":"운빨존많겜","period":"2026.09.21 1시간58분","level":"4레벨","genre":"랜덤 타워 디펜스 / 전략","desc":"영웅을 무작위로 소환하고 합성하여 몰려오는 적을 막아내는 디펜스 게임입니다."},{"rank":13,"title":"라스트 워: 서바이벌","period":"2026.09.22 1시간51분","level":"14레벨 / 본부레벨7","genre":"전략 / 캐주얼 디펜스 \u0026 기지 건설","desc":"좀비 사태에서 살아남기 위해 기지를 건설하고 영웅을 육성하는 전략 시뮬레이션입니다"},{"rank":14,"title":"열혈강호: 넥스트","period":"2026.09.23 2시간","level":"본격적인 문파(길드)나 협동 콘텐츠를 눈앞에 두는 시점입니다.","genre":"액션 MMORPG","desc":"유명 무협 만화 《열혈강호》 IP를 기반으로 제작된 신작 모바일/PC 액션 게임입니다. 원작의 유쾌한 감성과 무협 액션을 화려한 그래픽으로 구현했습니다."},{"rank":12,"title":"한게임포커 클래식 : 7포커 홀덤 섯다 훌라 슬롯","period":"2026.09.24 1시간52분","level":"5레벨","genre":"카드 / 포커","desc":"NHN의 정통 포커 게임으로, 7포커·홀덤·섯다·훌라 등 여러 카드 게임과 슬롯을 한 앱에서 즐길 수 있습니다."},{"rank":13,"title":"쿠키런 키우기 - 쿠키런: 크럼블","period":"2026.09.25 1시간37분","level":"계정 32레벨","genre":"방치형 RPG","desc":"데브시스터즈(스튜디오킹덤)가 만든 쿠키런 IP 최초의 키우기 게임입니다. 쿠키와 펫을 조합해 덱을 짜고 자동 전투로 스테이지를 진행하며, 아레나·던전 등 콘텐츠가 있습니다."},{"rank":16,"title":"승리의 여신: 니케","period":"2026.09.26 1시간1분","level":"지휘관 22레벨","genre":"서브컬처 수집형 RPG / 건슈팅","desc":"시프트업이 개발한 게임으로, 인류를 위해 싸우는 안드로이드 \u0027니케\u0027를 수집하고 엄폐 사격 방식의 슈팅 전투로 적 \u0027랩쳐\u0027를 물리치는 서브컬처 RPG입니다."},{"rank":17,"title":"마비노기 모바일","period":"2026.09.27 1시간32분","level":"18레벨","genre":"MMORPG","desc":"넥슨의 PC 게임 \u0027마비노기\u0027를 모바일로 옮긴 MMORPG입니다. 전투뿐 아니라 채집·요리·연주 같은 생활 콘텐츠와 다른 유저와의 교류를 중심으로 즐깁니다."},{"rank":18,"title":"FC 모바일","period":"2026.09.28 1시간37분","level":"45레벨","genre":"스포츠 / 축구","desc":"넥슨이 서비스하는 모바일 축구 게임으로, 실제 선수 라이선스를 바탕으로 팀을 꾸리고 직접 조작해 경기를 즐깁니다."},{"rank":19,"title":"씨사이드 익스케이프: 합성 \u0026 스토리 게임","period":"2026.09.29 1시간58분","level":"9레벨","genre":"퍼즐 / 스토리 (합성)","desc":"Microfun의 합성 게임으로, 같은 아이템을 합쳐 도구를 만들고 바닷가 마을을 복구하며 등장인물들의 이야기를 따라가는 스토리 중심 게임입니다."},{"rank":20,"title":"삼국지: 천하결전","period":"2026.09.30 1시간44분","level":"주성 8레벨","genre":"전략 시뮬레이션","desc":"빌리빌리 게임이 서비스하는 삼국지 전략 게임입니다. 6가지 직업을 조합하는 멀티 클래스 시스템이 특징이며, VIP 시스템과 자원·가속 판매를 뺀 BM을 내세웠습니다."},{"rank":21,"title":"테이스티 트레블: 합성 게임","period":"2026.10.01 1시간3분","level":"8레벨","genre":"퍼즐 (합성)","desc":"Century Games의 합성 게임으로, 식재료와 아이템을 합쳐 요리를 만들고 여행지의 식당을 꾸미며 이야기를 진행합니다."},{"rank":22,"title":"명조:워더링 웨이브","period":"2026.10.02 1시간11분","level":"유니온 12레벨","genre":"오픈월드 액션 RPG","desc":"KURO GAMES가 개발한 오픈월드 액션 RPG입니다. 회피와 반격 중심의 빠른 실시간 전투와 넓은 필드 탐험, 캐릭터 수집이 특징입니다."},{"rank":23,"title":"피망 포커 : 카지노 로얄 - 홀덤, 7포커, 바둑이","period":"2026.10.03 1시간18분","level":"4레벨","genre":"카드 / 포커","desc":"네오위즈의 포커 게임으로, 홀덤·7포커·바둑이 등 다양한 포커 규칙을 즐길 수 있습니다."},{"rank":24,"title":"꿈의 정원 (Gardenscapes)","period":"2026.10.04 1시간36분","level":"약 45스테이지","genre":"매치 3 퍼즐 / 꾸미기","desc":"Playrix의 대표작으로, 매치 3 퍼즐을 풀어 얻은 별로 저택의 정원을 복구하고 꾸미며 집사 \u0027오스틴\u0027의 이야기를 진행합니다."},{"rank":25,"title":"라스트 Z: 서바이벌 슈터","period":"2026.10.05 1시간24분","level":"본부 9레벨","genre":"전략 / 서바이벌 슈터","desc":"좀비 세계에서 기지를 건설하고 생존자를 모으며, 몰려오는 좀비를 사격으로 막아내는 생존 전략 게임입니다."},{"rank":26,"title":"컴투스프로야구V26","period":"2026.10.06 1시간40분","level":"팀 8레벨","genre":"스포츠 / 야구","desc":"컴투스의 KBO 라이선스 야구 게임으로, 실제 선수로 팀을 구성하고 직접 타격·투구를 조작하며 경기를 즐깁니다."},{"rank":27,"title":"Pokémon GO","period":"2026.10.07 1시간35분","level":"트레이너 12레벨","genre":"위치 기반 AR","desc":"현실 세계를 걸어 다니며 주변에 나타나는 포켓몬을 잡고, 체육관 배틀과 레이드에 참여하는 위치 기반 게임입니다."},{"rank":28,"title":"라스트 어사일럼: 페스트","period":"2026.10.08 1시간2분","level":"성채 7레벨","genre":"전략 시뮬레이션 / 생존","desc":"역병 의사가 되어 생존자 피난처를 운영하고, 환자를 치료하며 쥐 떼를 막아 폐허가 된 도시를 되찾는 전략 게임입니다."},{"rank":29,"title":"EA SPORTS FC Online M","period":"2026.10.09 1시간4분","level":"8레벨","genre":"스포츠 / 축구 매니지먼트","desc":"넥슨이 서비스하는 \u0027FC 온라인\u0027의 모바일 버전으로, PC와 연동되는 스쿼드를 관리하고 이적시장에서 선수를 사고팔 수 있습니다."},{"rank":30,"title":"뱀피르","period":"2026.10.10 1시간33분","level":"38레벨","genre":"MMORPG (리니지라이크)","desc":"넷마블의 다크 판타지 MMORPG로, 뱀파이어를 소재로 한 세계관에서 성장과 길드 단위 경쟁을 즐깁니다."},{"rank":31,"title":"로얄 킹덤 (Royal Kingdom)","period":"2026.10.11 1시간13분","level":"약 35스테이지","genre":"매치 3 퍼즐","desc":"로얄 매치를 만든 Dream Games의 후속작으로, 매치 3 퍼즐을 풀며 왕국을 건설하고 이야기를 진행합니다."},{"rank":32,"title":"협타디: 협동 타워 디펜스","period":"2026.10.12 1시간25분","level":"9레벨","genre":"협동 타워 디펜스 / 전략","desc":"SuperMagic이 만든 협동 타워 디펜스 게임으로, 버튼 한 번으로 랜덤 소환·합성을 하고 다른 유저와 역할을 나눠 함께 적을 막아냅니다. 협동·솔로·보스 러시 모드가 있습니다."},{"rank":33,"title":"뚜까펫: 서바이벌","period":"2026.10.13 1시간59분","level":"18레벨","genre":"세로형 디펜스 RPG","desc":"Farlight Games의 신작으로, 100종이 넘는 \u0027타타\u0027를 수집·진화시키며 몰려오는 좀비를 막는 세로형 디펜스 RPG입니다. 전투는 자동이지만 속성·배치·스킬 사용에 따라 결과가 달라집니다."},{"rank":34,"title":"메이플스토리M","period":"2026.10.14 1시간13분","level":"45레벨","genre":"MMORPG","desc":"넥슨의 PC 게임 \u0027메이플스토리\u0027를 모바일로 옮긴 2D 횡스크롤 MMORPG입니다."},{"rank":35,"title":"소녀전선2: 망명","period":"2026.10.15 1시간20분","level":"지휘관 15레벨","genre":"서브컬처 수집형 RPG / 턴제 전술","desc":"\u0027소녀전선\u0027의 후속작으로, 인형(전술인형)을 수집하고 엄폐와 지형을 활용하는 턴제 전술 전투를 즐기는 게임입니다."},{"rank":36,"title":"트릭컬 리바이브","period":"2026.10.16 1시간55분","level":"교주 20레벨","genre":"서브컬처 수집형 RPG","desc":"에피드게임즈가 개발한 귀여운 SD 캐릭터 수집형 RPG로, 사도들과의 교감과 유머 있는 스토리가 특징입니다."},{"rank":37,"title":"할리우드 머지","period":"2026.10.17 1시간56분","level":"12레벨","genre":"퍼즐 (합성) / 패션 스토리","desc":"의상 아이템을 합쳐 더 화려한 룩을 만들고, 무명 엑스트라가 유명 배우의 숨겨진 딸로 밝혀지는 할리우드 드라마를 따라가는 합성 게임입니다."},{"rank":38,"title":"로그W : 리메인즈 오브 갓","period":"2026.10.18 1시간20분","level":"52레벨","genre":"MMORPG / 방치형","desc":"이펀컴퍼니가 9월 1일 출시한 다크 판타지 MMORPG로, 무너진 신의 유적을 탐험하며 전직·영웅 모집으로 성장하고 약탈·PvP 콘텐츠를 즐깁니다. 네이버웹툰 \u0027신의 탑\u0027과 협업했습니다."},{"rank":39,"title":"리니지W","period":"2026.10.19 1시간43분","level":"42레벨","genre":"MMORPG (리니지라이크)","desc":"엔씨소프트의 리니지 IP 게임으로, 여러 나라 유저가 한 서버에서 혈맹 단위로 경쟁하는 글로벌 MMORPG입니다."},{"rank":40,"title":"뮤 모나크2","period":"2026.10.20 1시간55분","level":"180레벨","genre":"MMORPG","desc":"웹젠의 \u0027뮤\u0027 IP 기반 MMORPG로, 성장과 장비 강화, 길드 단위 경쟁이 중심입니다."},{"rank":41,"title":"에픽세븐","period":"2026.10.21 1시간13분","level":"17레벨","genre":"서브컬처 수집형 RPG / 턴제","desc":"스마일게이트가 서비스하는 턴제 수집형 RPG로, 2D 애니메이션풍 연출과 캐릭터 수집, 실시간 PvP가 특징입니다."},{"rank":42,"title":"이환","period":"2026.10.22 1시간26분","level":"12레벨","genre":"오픈월드 액션 RPG","desc":"Hotta Studio가 개발한 도시 배경 오픈월드 액션 RPG로, 이상 현상이 일어나는 도시를 탐험하며 차량 운전 등 다양한 활동을 즐깁니다. 2026년 4월 출시되었습니다."},{"rank":43,"title":"WPL : 홀덤, 토너먼트, 오마하, 올인폴드, 픽앤고","period":"2026.10.23 1시간33분","level":"브론즈 티어","genre":"카드 / 포커","desc":"홀덤을 중심으로 토너먼트·오마하·올인폴드·픽앤고 등 다양한 방식의 포커 대전을 즐기는 게임입니다."},{"rank":44,"title":"캔디크러쉬사가 (Candy Crush Saga)","period":"2026.10.24 1시간6분","level":"약 40스테이지","genre":"매치 3 퍼즐","desc":"King의 대표작으로, 같은 색 사탕을 3개 이상 맞춰 터뜨리며 스테이지를 깨는 클래식 매치 3 퍼즐 게임입니다."},{"rank":45,"title":"미스터리 타운: 합성 게임 (Mystery Town)","period":"2026.10.25 1시간48분","level":"11레벨","genre":"퍼즐 (합성) / 스토리","desc":"Cedar Games의 합성 게임으로, 아이템을 합쳐 도구를 만들고 마을 건물을 고치며 주인공 오로라가 삼촌의 실종 사건을 파헤치는 이야기를 따라갑니다."}],"app":[{"rank":1,"title":"리니지M","period":"2026.09.11 2시간41분","level":"26레벨","genre":"MMORPG (리니지라이크)","desc":"리니지M의 성공은 구매력이 확실한 코어 유저층의 향수를 자극하고 강력한 경쟁 및 커뮤니티(혈맹) 시스템과 결합된 고효율 과금 모델(BM)을 모바일 환경에 성공적으로 이식한 결과라고 볼 수 있다생각합니다."},{"rank":2,"title":"제우스: 오만의 신","period":"2026.09.10 1시간31분","level":"16레벨","genre":"MMORPG (리니지라이크)","desc":"그리스 로마 신화 세계관을 바탕으로 캐릭터를 성장시키고 길드원들과 함께 경쟁 및 전투를 즐기는 모바일·PC 게임입니다."},{"rank":3,"title":"컴투스프로야구V26","period":"2026.10.06 1시간40분","level":"팀 8레벨","genre":"스포츠 / 야구","desc":"컴투스의 KBO 라이선스 야구 게임으로, 실제 선수로 팀을 구성하고 직접 타격·투구를 조작하며 경기를 즐깁니다."},{"rank":4,"title":"메이플 키우기","period":"2026.09.16 1시간25분","level":"16레벨","genre":"MMORPG","desc":"메이플 스토리는 동작 PC메이플스토리를 모바일 버전으로 만든 게임 이면서 옜날 2017년대쯤의 감성을 느낄수있습니다."},{"rank":5,"title":"EA SPORTS FC Online M","period":"2026.10.09 1시간4분","level":"8레벨","genre":"스포츠 / 축구 매니지먼트","desc":"넥슨이 서비스하는 \u0027FC 온라인\u0027의 모바일 버전으로, PC와 연동되는 스쿼드를 관리하고 이적시장에서 선수를 사고팔 수 있습니다."},{"rank":6,"title":"WOS: 화이트아웃 서바이벌","period":"2026.09.13 1시간10분","level":"7레벨","genre":"화이트아웃 서바이벌 은 장르적으로 생존 요소가 가미된 모바일 4X 전략 시뮬레이션입니다.","desc":"화이트아웃 서바이벌의 성공은 혹한기 생존이라는 매력적이고 직관적인 테마 위에 대중적인 성장의 재미를 입히고 강력한 연맹 커뮤니티와 정교한 글로벌 라이브 서비스를 결합한 결과라고 볼 수 있습니다."},{"rank":7,"title":"운빨존많겜","period":"2026.09.21 1시간58분","level":"4레벨","genre":"랜덤 타워 디펜스 / 전략","desc":"영웅을 무작위로 소환하고 합성하여 몰려오는 적을 막아내는 디펜스 게임입니다."},{"rank":8,"title":"쿠키런 키우기 - 쿠키런: 크럼블","period":"2026.09.25 1시간37분","level":"계정 32레벨","genre":"방치형 RPG","desc":"데브시스터즈(스튜디오킹덤)가 만든 쿠키런 IP 최초의 키우기 게임입니다. 쿠키와 펫을 조합해 덱을 짜고 자동 전투로 스테이지를 진행하며, 아레나·던전 등 콘텐츠가 있습니다."},{"rank":9,"title":"한게임 섯다\u0026맞고","period":"2026.10.26 1시간1분","level":"4레벨","genre":"카드 / 고스톱 · 섯다","desc":"NHN의 화투 게임으로, 맞고(2인 고스톱)와 섯다를 즐길 수 있습니다."},{"rank":10,"title":"FC 모바일","period":"2026.09.28 1시간37분","level":"45레벨","genre":"스포츠 / 축구","desc":"넥슨이 서비스하는 모바일 축구 게임으로, 실제 선수 라이선스를 바탕으로 팀을 꾸리고 직접 조작해 경기를 즐깁니다."},{"rank":11,"title":"가십하버: 합성 \u0026 스토리 게임","period":"2026.09.19 1시간32분","level":"4레벨","genre":"퍼즐 / 스토리","desc":"같은 아이템을 드래그해서 합치는 방식으로 도구를 만들, 이를 통해 주인공 \u0027퀸\u0027의 카페를 수리하며 주변 인물들의 숨겨진 비밀과 스캔들을 파헤치는 시나리오 중심의 게임입니다."},{"rank":12,"title":"킹샷:Kingshot","period":"2026.09.14 1시간","level":"5레벨","genre":"전략 시뮬레이션및 타워 디펜스결합 장르의 모바일 게임입니다.","desc":"킹샷은 중세 판타지 배경 위에 도시 건설 생존 디펜스 그리고 전 세계 유저들과 경쟁하는 전략 시뮬레이션 요소를 짜임새 있게 버무려낸 모바일 생존 전략 게임입니다."},{"rank":13,"title":"로얄 매치 (Royal Match)","period":"2026.09.20 1시간57분","level":"30~50스테이지","genre":"매치 3 퍼즐","desc":"왕실을 배경으로 같은 색상의 블록을 3개 이상 맞춰 터뜨리는 클래식한 매치 3 퍼즐 게임입니다. 광고가 없고 속도감 있는 연출과 폭탄 아이템 조합이 특징입니다."},{"rank":14,"title":"Pokémon GO","period":"2026.10.07 1시간35분","level":"트레이너 12레벨","genre":"위치 기반 AR","desc":"현실 세계를 걸어 다니며 주변에 나타나는 포켓몬을 잡고, 체육관 배틀과 레이드에 참여하는 위치 기반 게임입니다."},{"rank":15,"title":"WPL : 홀덤, 토너먼트, 오마하, 올인폴드, 픽앤고","period":"2026.10.23 1시간33분","level":"브론즈 티어","genre":"카드 / 포커","desc":"홀덤을 중심으로 토너먼트·오마하·올인폴드·픽앤고 등 다양한 방식의 포커 대전을 즐기는 게임입니다."},{"rank":16,"title":"마비노기 모바일","period":"2026.09.27 1시간32분","level":"18레벨","genre":"MMORPG","desc":"넥슨의 PC 게임 \u0027마비노기\u0027를 모바일로 옮긴 MMORPG입니다. 전투뿐 아니라 채집·요리·연주 같은 생활 콘텐츠와 다른 유저와의 교류를 중심으로 즐깁니다."},{"rank":17,"title":"리니지M","period":"2026.09.11 2시간41분","level":"26레벨","genre":"MMORPG (리니지라이크)","desc":"리니지M의 성공은 구매력이 확실한 코어 유저층의 향수를 자극하고 강력한 경쟁 및 커뮤니티(혈맹) 시스템과 결합된 고효율 과금 모델(BM)을 모바일 환경에 성공적으로 이식한 결과라고 볼 수 있다생각합니다."},{"rank":18,"title":"테이스티 트레블: 합성 게임","period":"2026.10.01 1시간3분","level":"8레벨","genre":"퍼즐 (합성)","desc":"Century Games의 합성 게임으로, 식재료와 아이템을 합쳐 요리를 만들고 여행지의 식당을 꾸미며 이야기를 진행합니다."},{"rank":19,"title":"씨사이드 익스케이프: 합성 \u0026 스토리 게임","period":"2026.09.29 1시간58분","level":"9레벨","genre":"퍼즐 / 스토리 (합성)","desc":"Microfun의 합성 게임으로, 같은 아이템을 합쳐 도구를 만들고 바닷가 마을을 복구하며 등장인물들의 이야기를 따라가는 스토리 중심 게임입니다."},{"rank":20,"title":"한게임 포커","period":"2026.10.27 1시간20분","level":"5레벨","genre":"카드 / 포커","desc":"NHN의 포커 게임으로, 7포커·로우바둑이 등 다양한 포커 규칙을 즐길 수 있습니다."},{"rank":21,"title":"Gardenscapes","period":"2026.10.04 1시간36분","level":"약 45스테이지","genre":"매치 3 퍼즐 / 꾸미기","desc":"Playrix의 대표작으로, 매치 3 퍼즐을 풀어 얻은 별로 저택의 정원을 복구하고 꾸미며 집사 \u0027오스틴\u0027의 이야기를 진행합니다."},{"rank":22,"title":"라스트 워: 서바이벌","period":"2026.09.22 1시간51분","level":"14레벨 / 본부레벨7","genre":"전략 / 캐주얼 디펜스 \u0026 기지 건설","desc":"좀비 사태에서 살아남기 위해 기지를 건설하고 영웅을 육성하는 전략 시뮬레이션입니다"},{"rank":23,"title":"드래곤빌리지3 - 100일 100뽑 이벤트!","period":"2026.10.28 1시간27분","level":"25레벨","genre":"수집형 RPG","desc":"하이브로의 드래곤 수집 게임 \u0027드래곤빌리지\u0027 시리즈 작품으로, 드래곤을 모으고 키워 전투를 진행합니다. 9월 3일 기준 \u0027100일 100뽑\u0027 이벤트를 진행 중이었습니다."},{"rank":24,"title":"배틀그라운드","period":"2026.10.29 1시간51분","level":"브론즈 V","genre":"배틀로얄 / 슈팅","desc":"KRAFTON의 배틀로얄 슈팅 게임으로, 100명이 한 섬에 떨어져 무기를 모으고 마지막 생존자가 되기 위해 싸웁니다."},{"rank":25,"title":"오딘: 발할라 라이징","period":"2026.09.15 2시간31분","level":"23레벨","genre":"MMORPG (리니지라이크)","desc":"오딘: 발할라 라이징의 성공은 기존 하드코어 MMORPG의 검증된 문법 위에 북유럽 신화라는 매력적인 세계관과 언리얼 엔진 기반의 최고급 그래픽 그리고 입체적인 오픈월드 탐험 요소를 성공적으로 결합한 결과라고 볼 수 있습니다"},{"rank":26,"title":"명일방주: 엔드필드","period":"2026.10.30 1시간5분","level":"권한 10레벨","genre":"3D 실시간 전략 RPG","desc":"하이퍼그리프의 \u0027명일방주\u0027 후속작으로, 행성 탈로스 II를 탐험하며 실시간 분대 전투와 자동화 공장(기지) 건설을 함께 즐기는 게임입니다."},{"rank":27,"title":"한게임포커 클래식 - 7포커 홀덤 섯다 훌라 슬롯","period":"2026.09.24 1시간52분","level":"5레벨","genre":"카드 / 포커","desc":"NHN의 정통 포커 게임으로, 7포커·홀덤·섯다·훌라 등 여러 카드 게임과 슬롯을 한 앱에서 즐길 수 있습니다."},{"rank":28,"title":"SOL: enchant","period":"2026.09.12 1시간50분","level":"25레벨","genre":"MMORPG / (리니지라이크)","desc":"솔: 인챈트 의 성공은 정통 리니지라이크의 탄탄한 문법 위에 유저가 직접 서버를 주무르는 \u0027신권\u0027 시스템과 완전 자율 경제를 결합해 기존 하드코어 유저들에게 신선한 권력의 재미를 선사한 점에서 기인합니다."},{"rank":29,"title":"협타디: 협동 타워 디펜스","period":"2026.10.12 1시간25분","level":"9레벨","genre":"협동 타워 디펜스 / 전략","desc":"SuperMagic이 만든 협동 타워 디펜스 게임으로, 버튼 한 번으로 랜덤 소환·합성을 하고 다른 유저와 역할을 나눠 함께 적을 막아냅니다. 협동·솔로·보스 러시 모드가 있습니다."},{"rank":30,"title":"뚜까펫: 서바이벌","period":"2026.10.13 1시간59분","level":"18레벨","genre":"세로형 디펜스 RPG","desc":"Farlight Games의 신작으로, 100종이 넘는 \u0027타타\u0027를 수집·진화시키며 몰려오는 좀비를 막는 세로형 디펜스 RPG입니다. 전투는 자동이지만 속성·배치·스킬 사용에 따라 결과가 달라집니다."},{"rank":31,"title":"메이플스토리M","period":"2026.10.14 1시간13분","level":"45레벨","genre":"MMORPG","desc":"넥슨의 PC 게임 \u0027메이플스토리\u0027를 모바일로 옮긴 2D 횡스크롤 MMORPG입니다."},{"rank":32,"title":"로그W: 리메인즈 오브 갓","period":"2026.10.18 1시간20분","level":"52레벨","genre":"MMORPG / 방치형","desc":"이펀컴퍼니가 9월 1일 출시한 다크 판타지 MMORPG로, 무너진 신의 유적을 탐험하며 전직·영웅 모집으로 성장하고 약탈·PvP 콘텐츠를 즐깁니다. 네이버웹툰 \u0027신의 탑\u0027과 협업했습니다."},{"rank":33,"title":"오피스 퀸 키우기","period":"2026.10.31 1시간32분","level":"30레벨","genre":"방치형 RPG / 스토리","desc":"신입 직장인이 \u0027오피스 퀸\u0027으로 성장하는 이야기로, 동료와의 관계와 선택지에 따라 달라지는 시나리오, 의상·헤어 꾸미기 요소가 있습니다."},{"rank":34,"title":"한게임 로얄홀덤","period":"2026.11.01 1시간41분","level":"4레벨","genre":"카드 / 포커","desc":"NHN의 텍사스 홀덤 게임으로, 일반 대전과 토너먼트 방식의 홀덤을 즐길 수 있습니다."},{"rank":35,"title":"명조:워더링 웨이브","period":"2026.10.02 1시간11분","level":"유니온 12레벨","genre":"오픈월드 액션 RPG","desc":"KURO GAMES가 개발한 오픈월드 액션 RPG입니다. 회피와 반격 중심의 빠른 실시간 전투와 넓은 필드 탐험, 캐릭터 수집이 특징입니다."},{"rank":36,"title":"열혈강호: 넥스트","period":"2026.09.23 2시간","level":"본격적인 문파(길드)나 협동 콘텐츠를 눈앞에 두는 시점입니다.","genre":"액션 MMORPG","desc":"유명 무협 만화 《열혈강호》 IP를 기반으로 제작된 신작 모바일/PC 액션 게임입니다. 원작의 유쾌한 감성과 무협 액션을 화려한 그래픽으로 구현했습니다."},{"rank":37,"title":"붕괴: 스타레일","period":"2026.11.02 1시간12분","level":"개척 15레벨","genre":"서브컬처 수집형 RPG / 턴제","desc":"HoYoverse의 우주 배경 턴제 RPG로, 열차를 타고 여러 행성을 여행하며 캐릭터를 수집하고 스토리를 진행합니다."},{"rank":38,"title":"핫레스토랑: 머지\u0026쿠킹","period":"2026.11.03 1시간25분","level":"10레벨","genre":"퍼즐 (합성) / 요리","desc":"Microfun의 합성 게임으로, 식재료를 합쳐 요리를 만들고 주문을 완료하며 레스토랑을 꾸미고 성장시킵니다."},{"rank":39,"title":"Homescapes: Match 3 Games","period":"2026.11.04 1시간51분","level":"약 50스테이지","genre":"매치 3 퍼즐 / 꾸미기","desc":"Playrix의 게임으로, 매치 3 퍼즐을 풀어 얻은 별로 저택 내부를 고치고 꾸미며 집사 \u0027오스틴\u0027의 이야기를 진행합니다."},{"rank":40,"title":"브롤스타즈","period":"2026.11.05 1시간46분","level":"트로피 400","genre":"실시간 대전 액션","desc":"Supercell의 3대3 위주 실시간 대전 게임으로, 짧은 판으로 다양한 모드를 즐기며 브롤러를 모아 키웁니다."},{"rank":41,"title":"승리의 여신: 니케","period":"2026.09.26 1시간1분","level":"지휘관 22레벨","genre":"서브컬처 수집형 RPG / 건슈팅","desc":"시프트업이 개발한 게임으로, 인류를 위해 싸우는 안드로이드 \u0027니케\u0027를 수집하고 엄폐 사격 방식의 슈팅 전투로 적 \u0027랩쳐\u0027를 물리치는 서브컬처 RPG입니다."},{"rank":42,"title":"2026 프로야구GO!","period":"2026.11.06 1시간18분","level":"20레벨","genre":"스포츠 / 방치형 야구","desc":"해긴의 방치형 KBO 야구 게임으로, KBO 공식 라이선스 선수 데이터와 SD 캐릭터 그래픽을 결합했습니다."},{"rank":43,"title":"마피아42","period":"2026.11.07 1시간24분","level":"3레벨","genre":"소셜 추리 / 파티","desc":"여러 명이 시민과 마피아로 나뉘어 대화와 투표로 서로의 정체를 추리하는 온라인 마피아 게임입니다."},{"rank":44,"title":"리그 오브 레전드: 와일드 리프트","period":"2026.11.08 1시간26분","level":"소환사 7레벨","genre":"MOBA","desc":"라이엇 게임즈의 \u0027리그 오브 레전드\u0027를 모바일에 맞게 만든 5대5 실시간 AOS 게임입니다."},{"rank":45,"title":"캣 히어로: 방치형 RPG","period":"2026.11.09 1시간19분","level":"35레벨","genre":"방치형 RPG","desc":"Gameduo의 방치형 RPG로, 고양이 영웅들이 꿈속에서 집사를 괴롭히는 몬스터를 물리칩니다. 생선을 합쳐 더 강한 \u0027생선 미사일\u0027을 만드는 것이 특징입니다."}],"memo":["**양 스토어 공통 톱2**: 리니지M · 제우스: 오만의 신 (구글은 제우스 1위, 앱스토어는 리니지M 1위)","**Com2uS**: 앱스토어 톱3에 제우스·컴투스프로야구V26 동시 진입","**Century Games**: 두 스토어 모두에 WOS·킹샷·테이스티 트레블 다수 진입","**NEXON**: 앱스토어 톱10에 3종(메이플 키우기·FC Online M·FC 모바일), 톱22엔 마비노기 모바일 포함 5종","**Microfun Limited**: 합성·스토리 장르(가십하버·씨사이드 익스케이프)로 양 스토어 진입","앱스토어 17위 \"리니지M(12)\"는 동명 앱 구분 표기로, 리니지M을 가리킴","23~34위권 특징: 포커/홀덤류(피망 포커·한게임 로얄홀덤), 방치형 키우기(오피스 퀸 키우기), 서바이벌 슈터(라스트 Z·뚜까펫)가 다수","앱스토어 24위 배틀그라운드(KRAFTON), 26위 명일방주: 엔드필드 신규 진입 눈에 띔","35~45위권: 서브컬처 RPG(소녀전선2·트릭컬 리바이브·붕괴: 스타레일·에픽세븐·승리의 여신 니케), 매치3 캐주얼(캔디크러쉬사가·Homescapes), 웹젠·스마일게이트·엔씨 구작(뮤 모나크2·에픽세븐·리니지W)이 하위권에 포진"]};
+
+(function(){
+  const GROUPS = ['MMORPG','서브컬처·수집형','전략·디펜스','퍼즐·합성','방치형','카드·포커','스포츠','기타'];
+  function group(g){
+    if (/MMORPG/.test(g)) return 'MMORPG';
+    if (/서브컬처|수집형/.test(g)) return '서브컬처·수집형';
+    if (/스포츠/.test(g)) return '스포츠';
+    if (/방치형|키우기/.test(g)) return '방치형';
+    if (/퍼즐|매치/.test(g)) return '퍼즐·합성';
+    if (/카드|포커/.test(g)) return '카드·포커';
+    if (/전략|디펜스|4X|시뮬레이션/.test(g)) return '전략·디펜스';
+    return '기타';
+  }
+  const norm = s => s.replace(/[()\s:\-&]/g, '');
+  const gKeys = DATA.google.map(r => norm(r.title));
+  function inBoth(title, other){
+    const n = norm(title);
+    return other.some(k => k === n || (Math.min(k.length, n.length) >= 6 && (k.includes(n) || n.includes(k))));
+  }
+  const aKeys = DATA.app.map(r => norm(r.title));
+  DATA.google.forEach(r => { r.grp = group(r.genre); r.both = inBoth(r.title, aKeys); });
+  DATA.app.forEach(r => { r.grp = group(r.genre); r.both = inBoth(r.title, gKeys); });
+
+  function minutes(p){
+    const h = /(\d+)시간/.exec(p), m = /(\d+)분/.exec(p);
+    return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0);
+  }
+  const plays = new Map();
+  DATA.google.concat(DATA.app).forEach(r => {
+    const d = /\d{4}\.\d{2}\.\d{2}/.exec(r.period);
+    if (d && minutes(r.period) > 0) plays.set(r.period, d[0]);
+  });
+  const total = [...plays.keys()].reduce((s, p) => s + minutes(p), 0);
+  const days = [...plays.values()].sort();
+  const both = DATA.app.filter(r => r.both).length;
+  const unique = DATA.app.length - both + DATA.google.length;
+  const stats = [
+    [unique, '개', '플레이한 게임', '두 스토어 TOP 45 합계(중복 제외)'],
+    [both, '개', '양 스토어 공통', '구글·앱스토어 모두 순위권'],
+    [Math.floor(total / 60), '시간', '총 플레이 시간', '정확히 ' + Math.floor(total / 60) + '시간 ' + (total % 60) + '분 · 게임당 1~2시간'],
+    [days.length, '일', '기록한 날', days[0] + ' ~ ' + days[days.length - 1].slice(5)]
+  ];
+  document.getElementById('stats').innerHTML = stats.map(s =>
+    `<div class="stat"><div class="n">${s[0]}<small>${s[1]}</small></div><div class="k">${s[2]}</div><div class="d">${s[3]}</div></div>`
+  ).join('');
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('memo-list').innerHTML = DATA.memo.map(m =>
+    '<li>' + esc(m).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</li>'
+  ).join('');
+
+  let store = 'google', filter = '전체';
+  const list = document.getElementById('list'), chipBox = document.getElementById('chips');
+
+  function splitPeriod(p){
+    const d = /\d{4}\.\d{2}\.\d{2}/.exec(p);
+    return d ? [d[0], p.replace(d[0], '').trim()] : [p, ''];
+  }
+
+  function renderChips(){
+    const rows = DATA[store];
+    const all = ['전체'].concat(GROUPS);
+    chipBox.innerHTML = all.map(g => {
+      const n = g === '전체' ? rows.length : rows.filter(r => r.grp === g).length;
+      return `<button type="button" class="chip" data-g="${g}" aria-pressed="${g === filter}" ${n === 0 ? 'disabled' : ''}>${g} <b>${n}</b></button>`;
+    }).join('');
+  }
+
+  function renderList(){
+    const rows = DATA[store].filter(r => filter === '전체' || r.grp === filter);
+    if (!rows.length){ list.innerHTML = '<p class="empty">이 장르에 해당하는 게임이 없습니다.</p>'; return; }
+    list.innerHTML = rows.map(r => {
+      const [date, time] = splitPeriod(r.period);
+      return `<details class="row${r.rank <= 10 ? ' top' : ''}">
+        <summary>
+          <span class="rk">${r.rank}</span>
+          <span class="name">${esc(r.title)}${r.both ? '<span class="both">양 스토어</span>' : ''}</span>
+          <span class="grp">${r.grp}</span>
+          <span class="play"><b>${esc(date)}</b>${esc(time)}</span>
+          <span class="lv">${esc(r.level)}</span>
+          <span class="m-only">${esc(date)} · ${esc(time)} · ${esc(r.level)}</span>
+        </summary>
+        <div class="detail"><dl>
+          <dt>장르</dt><dd>${esc(r.genre)}</dd>
+          <dt>게임 설명</dt><dd>${esc(r.desc)}</dd>
+        </dl></div>
+      </details>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+    store = b.dataset.store;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (filter !== '전체' && !DATA[store].some(r => r.grp === filter)) filter = '전체';
+    renderChips(); renderList();
+  }));
+  chipBox.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b || b.disabled) return;
+    filter = b.dataset.g;
+    renderChips(); renderList();
+  });
+
+  renderChips(); renderList();
+})();
+</script>
+</body>
+</html>

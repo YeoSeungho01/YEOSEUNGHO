@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모바일게임 매출 순위 시장분석 — 여승호</title>
+<meta name="description" content="모바일인덱스 한국 매출 순위를 9월 3일, 9월 17일, 10월 1일 세 시점으로 비교해 오래가는 게임, 오르는 게임, 사라진 게임을 정리한 시장분석.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFFFFF;
+    --bg-panel: #F5F7FA;
+    --bg-panel-2: #E6EAF0;
+    --ink: #0A0D10;
+    --ink-dim: #262C33;
+    --ink-faint: #444E57;
+    --scale: #2563EB;
+    --scale-dim: #1E3A8A;
+    --gold: #1E3A8A;
+    --green: #0F6B45;
+    --green-dim: #0A4A30;
+    --gray: #9AA5B1;
+    --line: #C9D0D8;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    font-weight:500;
+    line-height:1.7;
+    overflow-x:hidden;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  ::selection{ background:#BFD3FB; color:var(--ink); }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--scale); outline-offset:3px; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{ border-bottom:1px solid var(--line); font-size:13.5px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; padding-top:18px; padding-bottom:18px; gap:16px; }
+  .topbar a{ color:var(--ink-dim); text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s ease, color .2s ease; }
+  .topbar a:hover{ color:var(--scale); border-color:var(--scale); }
+  .topbar .where{ color:var(--ink-faint); }
+
+  /* ---------- VERDICT ---------- */
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  section.verdict{ padding:72px 0 88px; }
+
+  .eyebrow{ font-size:13.5px; color:var(--ink-dim); margin-bottom:26px; display:flex; align-items:center; gap:12px; }
+  .eyebrow .rule{ width:34px; height:1px; background:var(--scale); }
+
+  .verdict h1{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:800;
+    font-size:clamp(36px, 6.4vw, 62px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin-bottom:30px;
+  }
+  .lede{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:700;
+    font-size:clamp(20px, 3vw, 26px);
+    line-height:1.55;
+    max-width:660px;
+    margin-bottom:14px;
+  }
+  .lede-sub{ font-size:15.5px; color:var(--ink-dim); max-width:580px; margin-bottom:48px; }
+
+  .summary{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .sum{
+    position:relative;
+    display:block;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:22px 20px 20px 24px;
+    text-decoration:none;
+    transition:border-color .2s ease;
+  }
+  .sum:hover{ border-color:var(--scale); }
+  .sum::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--c, var(--scale)); }
+  .sum .n{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:36px; line-height:1; color:var(--c, var(--scale)); }
+  .sum .n small{ font-size:15px; font-weight:700; margin-left:2px; }
+  .sum .k{ font-size:15px; color:var(--ink); margin-top:10px; }
+  .sum .d{ font-size:12.5px; color:var(--ink-faint); margin-top:2px; line-height:1.5; }
+  .sum.strong{ --c:var(--scale-dim); }
+  .sum.rise{ --c:var(--green); }
+  .sum.gone{ --c:var(--gray); }
+  .sum.play{ --c:var(--scale); }
+
+  .source{ font-size:12.5px; color:var(--ink-faint); margin-top:16px; }
+
+  /* ---------- SECTIONS ---------- */
+  .section-grid{ display:grid; grid-template-columns:180px 1fr; gap:48px; }
+  .section-label{ font-size:14px; color:var(--ink-faint); padding-top:10px; }
+  .section-label .num{ display:block; font-family:'Nanum Myeongjo', serif; font-size:34px; line-height:1; margin-bottom:6px; }
+  .section-title{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:clamp(26px, 3.4vw, 34px); margin-bottom:14px; line-height:1.35; }
+  .section-lead{ font-size:15.5px; color:var(--ink-dim); max-width:580px; margin-bottom:36px; }
+
+  /* game rows */
+  .game{ padding:26px 0; border-top:1px solid var(--line); }
+  .game:last-child{ border-bottom:1px solid var(--line); }
+  .game-head{ display:flex; justify-content:space-between; align-items:baseline; gap:6px 16px; flex-wrap:wrap; margin-bottom:8px; }
+  .game h3{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:21px; line-height:1.4; }
+  .game .maker{ font-size:12.5px; color:var(--ink-faint); }
+  .game p{ font-size:15px; color:var(--ink-dim); max-width:620px; }
+  .game p b{ color:var(--ink); font-weight:500; }
+
+  /* rank timeline */
+  .ranks{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:4px 0 12px; }
+  .rk{
+    display:inline-flex; align-items:baseline; gap:6px;
+    font-size:12.5px; color:var(--ink-faint);
+    background:var(--bg-panel); border:1px solid var(--line);
+    padding:3px 10px;
+  }
+  .rk b{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:16px; color:var(--ink); }
+  .rk.up b{ color:var(--green); }
+  .rk.down b{ color:var(--scale-dim); }
+  .rk.out{ border-style:dashed; }
+  .rk.out b{ color:var(--gray); font-family:'Noto Sans KR', sans-serif; font-size:13px; font-weight:500; }
+  .arrow{ color:var(--ink-faint); font-size:13px; }
+
+  .tag{ display:inline-block; font-size:12px; color:var(--gold); border:1px solid var(--line); padding:2px 9px; margin-right:6px; }
+  .tag.up{ color:var(--green); }
+  .tag.down{ color:var(--scale-dim); }
+
+  /* question box */
+  .question{
+    margin-top:32px;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:28px 30px;
+    position:relative;
+  }
+  .question::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--gray); }
+  .question h3{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:19px; margin-bottom:14px; }
+  .question ol{ list-style:none; counter-reset:q; }
+  .question li{ counter-increment:q; display:grid; grid-template-columns:26px 1fr; gap:8px; padding:10px 0; border-top:1px solid var(--line); font-size:15px; color:var(--ink-dim); }
+  .question li::before{ content:counter(q); font-family:'Nanum Myeongjo', serif; color:var(--ink-faint); }
+  .question .note{ font-size:13.5px; color:var(--ink-faint); margin-top:14px; }
+
+  /* play cards */
+  .plan + .plan{ margin-top:20px; }
+  .plan{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:30px 32px 28px;
+  }
+  .plan::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg, var(--scale), var(--scale-dim)); }
+  .plan-kind{ display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:var(--scale); margin-bottom:10px; }
+  .plan-kind .dot{ width:6px; height:6px; background:var(--scale); border-radius:50%; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+  .plan h3{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:clamp(20px, 2.8vw, 24px); margin-bottom:6px; }
+  .plan .why{ font-size:14.5px; color:var(--ink-dim); margin-bottom:16px; }
+  .plan .label{ font-size:12px; color:var(--ink-faint); padding-top:16px; border-top:1px solid var(--line); margin-bottom:6px; }
+  .plan .goal{ font-size:15px; color:var(--ink); }
+  .plan .done{ display:inline-block; margin-top:14px; font-size:14px; color:var(--scale); text-decoration:none; border-bottom:1px solid transparent; }
+  .plan .done:hover{ border-color:var(--scale); }
+
+  footer{ padding:32px 0 48px; font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--line); }
+  .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .summary{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:720px){
+    .wrap{ padding:0 22px; }
+    section{ padding:64px 0; }
+    section.verdict{ padding:52px 0 64px; }
+    .topbar .where{ display:none; }
+    .section-grid{ grid-template-columns:1fr; gap:16px; }
+    .section-label{ display:flex; align-items:center; gap:12px; padding-top:0; }
+    .section-label .num{ margin-bottom:0; }
+    .plan{ padding:24px 22px; }
+    .question{ padding:22px 20px; }
+  }
+  @media (max-width:420px){
+    .summary{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="이동">
+    <div class="wrap">
+      <a href="index.html#project">포트폴리오로 돌아가기</a>
+      <span class="where">프로젝트 / 모바일게임 매출 순위 시장분석</span>
+    </div>
+  </nav>
+
+  <main>
+
+  <section class="verdict" id="conclusion">
+    <div class="wrap">
+      <div class="eyebrow"><span class="rule"></span>시장분석 · 2026.10</div>
+      <h1>모바일게임<br>매출 순위 시장분석</h1>
+      <p class="lede">한 달 동안의 매출 순위를 세 번 비교해, 오래 버티는 게임과 새로 오르는 게임, 순위에서 사라진 게임을 나눴습니다.</p>
+      <p class="lede-sub">순위가 왜 움직였는지는 숫자만으로 확정할 수 없어서, 직접 플레이해서 확인할 게임 목록까지 함께 정리했습니다.</p>
+
+      <div class="summary">
+        <a class="sum strong" href="#strong">
+          <div class="n">4<small>개</small></div>
+          <div class="k">구조적 강자</div>
+          <div class="d">세 시점 내내 상위권 유지</div>
+        </a>
+        <a class="sum rise" href="#rising">
+          <div class="n">2<small>개</small></div>
+          <div class="k">상승 추세</div>
+          <div class="d">한 달 사이 1위권 진입</div>
+        </a>
+        <a class="sum gone" href="#gone">
+          <div class="n">2<small>개</small></div>
+          <div class="k">사라진 게임</div>
+          <div class="d">10/1 순위권 밖으로 이탈</div>
+        </a>
+        <a class="sum play" href="#play">
+          <div class="n">3<small>건</small></div>
+          <div class="k">직접 플레이 계획</div>
+          <div class="d">숫자로 못 푼 질문 확인</div>
+        </a>
+      </div>
+      <p class="source">자료: 모바일인덱스 한국 매출 순위 (구글 플레이 · 애플 앱스토어), 9/3 · 9/17 · 10/1 세 시점 비교</p>
+    </div>
+  </section>
+
+  <section id="strong">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">01</span>구조적 강자</div>
+      <div>
+        <h2 class="section-title">한 달 내내 내려오지 않은 게임</h2>
+        <p class="section-lead">일시적인 이벤트가 아니라 게임 구조 자체가 매출을 받쳐 주는 것으로 보이는 게임입니다.</p>
+
+        <div class="game">
+          <div class="game-head"><h3>제우스: 오만의 신</h3><span class="maker">양 스토어 TOP 5</span></div>
+          <div class="ranks"><span class="tag up">유지</span></div>
+          <p>3개월 내내 양쪽 스토어 <b>TOP 5를 유지</b>하고 있습니다. 핵심 메커닉이 견고하다는 것을 순위로 증명하고 있습니다.</p>
+        </div>
+
+        <div class="game">
+          <div class="game-head"><h3>리니지M</h3><span class="maker">구글 플레이</span></div>
+          <div class="ranks">
+            <span class="rk">9/3 <b>2위</b></span><span class="arrow">→</span>
+            <span class="rk down">9/17 <b>3위</b></span><span class="arrow">→</span>
+            <span class="rk down">10/1 <b>5위</b></span>
+          </div>
+          <p>순위는 조금씩 내려가고 있지만 여전히 강자입니다. ‘리니지 라이크’라는 장르와 MMORPG 설계의 기본을 만든 게임으로서 <b>지지층이 아직 두텁기 때문</b>으로 보입니다.</p>
+        </div>
+
+        <div class="game">
+          <div class="game-head"><h3>메이플 키우기</h3><span class="maker">NEXON</span></div>
+          <div class="ranks"><span class="tag up">양 스토어 지속 진입</span></div>
+          <p><b>방치형 + 유명 IP</b> 조합으로 양 스토어에 꾸준히 들어와 있습니다. 무거운 IP를 가볍게 즐길 수 있게 바꾼 캐주얼화 전략의 교과서 같은 사례입니다.</p>
+        </div>
+
+        <div class="game">
+          <div class="game-head"><h3>WOS: 화이트아웃 서바이벌</h3><span class="maker">Century Games</span></div>
+          <div class="ranks"><span class="tag up">양 스토어 TOP 10</span></div>
+          <p>Century Games의 대표작으로, 3개월 동안 양쪽 스토어에서 <b>안정적으로 TOP 10 안</b>에 머물렀습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rising">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">02</span>상승 추세</div>
+      <div>
+        <h2 class="section-title">시장이 지금 원하는 것</h2>
+        <p class="section-lead">한 달 사이 1위까지 올라온 게임입니다. 다만 두 게임의 흐름은 서로 다릅니다.</p>
+
+        <div class="game">
+          <div class="game-head"><h3>명조: 워더링 웨이브</h3><span class="maker">KURO GAMES</span></div>
+          <div class="ranks">
+            <span class="rk">9/3 <b>22위</b></span><span class="arrow">→</span>
+            <span class="rk up">9/17 <b>15위</b></span><span class="arrow">→</span>
+            <span class="rk up">10/1 <b>1위</b></span><span class="tag">애플 앱스토어</span>
+          </div>
+          <p>IP 기반에 글로벌 시장을 겨냥해 설계한 오픈월드 액션 RPG입니다. <b>스토어별 순위 격차가 크다</b>는 점은 애플 앱스토어의 과금 환경이 더 높다는 것을 반영한 것으로 보입니다.</p>
+        </div>
+
+        <div class="game">
+          <div class="game-head"><h3>이클립스: 더 어웨이크닝</h3><span class="maker">Smilegate</span></div>
+          <div class="ranks">
+            <span class="rk up">9/17 <b>1위</b></span><span class="tag">양 스토어</span><span class="arrow">→</span>
+            <span class="rk down">10/1 <b>2위</b></span><span class="tag">구글 플레이</span>
+          </div>
+          <p>신작으로 초반 기세는 강력했지만 <b>살짝 하락하는 추세</b>입니다. 초기 핵심 사용자는 만족했지만, 대량으로 들어온 사용자가 정착할지는 더 지켜봐야 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gone">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">03</span>사라진 게임</div>
+      <div>
+        <h2 class="section-title">한 달 사이 순위에서 빠진 게임</h2>
+        <p class="section-lead">9/3에는 순위권에 있었지만 10/1에는 찾을 수 없었던 게임입니다. 두 게임 모두 서브컬처 RPG입니다.</p>
+
+        <div class="game">
+          <div class="game-head"><h3>소녀전선2: 망명</h3><span class="maker">애플 앱스토어</span></div>
+          <div class="ranks">
+            <span class="rk">9/3 <b>35위</b></span><span class="arrow">→</span>
+            <span class="rk out">10/1 <b>TOP 46 밖</b></span>
+          </div>
+        </div>
+
+        <div class="game">
+          <div class="game-head"><h3>에픽세븐</h3><span class="maker">구글 플레이</span></div>
+          <div class="ranks">
+            <span class="rk">9/3 <b>41위</b></span><span class="arrow">→</span>
+            <span class="rk out">10/1 <b>순위권 밖</b></span>
+          </div>
+        </div>
+
+        <div class="question">
+          <h3>서브컬처 RPG는 왜 빠졌을까</h3>
+          <ol>
+            <li>서브컬처 RPG 자체가 한국 시장에서 약해지고 있는가?</li>
+            <li>특정 조건(대형 업데이트, 콜라보 등)이 있을 때만 수익이 나는 구조인가?</li>
+            <li>서비스 기간이 길어져 새로 나온 서브컬처 게임에게 자리를 내준 것인가?</li>
+          </ol>
+          <p class="note">세 시점의 순위만으로는 어느 쪽인지 가를 수 없습니다. 여러 이유가 겹쳐 순위권에서 물러난 것으로 보입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">04</span>다음 단계</div>
+      <div>
+        <h2 class="section-title">직접 플레이해서 확인할 것</h2>
+        <p class="section-lead">순위 숫자로는 ‘무엇이’ 움직였는지만 보입니다. ‘왜’ 움직였는지는 게임 안에서 확인해야 해서, 플레이 목적을 정해 두었습니다.</p>
+
+        <div class="plan">
+          <div class="plan-kind"><span class="dot"></span>장르 · 합성/스토리</div>
+          <h3>테이스티 트레블 · 씨사이드 익스케이프 · Gardenscapes</h3>
+          <p class="why">같은 장르의 게임 셋이 6개월 이상 상위권에 머물고 있습니다.</p>
+          <div class="label">플레이 목적</div>
+          <p class="goal">이 장르가 왜 이렇게 오래 상위권을 유지하는지 확인합니다.</p>
+        </div>
+
+        <div class="plan">
+          <div class="plan-kind"><span class="dot"></span>과금 설계</div>
+          <h3>뚜까펫</h3>
+          <p class="why">매달 스토어별로 5~30위 사이를 오르내립니다.</p>
+          <div class="label">플레이 목적</div>
+          <p class="goal">초보자는 쉽게 들어오면서도 과금은 자연스럽게 이어지는 ‘과금 허들’을 어떻게 설계했는지 봅니다.</p>
+        </div>
+
+        <div class="plan">
+          <div class="plan-kind"><span class="dot"></span>이벤트 효과 검증</div>
+          <h3>트릭컬 리바이브</h3>
+          <p class="why">3주년 ‘600뽑기 증정’ 이벤트와 함께 매출 순위가 36위에서 6위로 올랐습니다.</p>
+          <div class="label">플레이 목적</div>
+          <p class="goal">순위 상승의 원인이 정말 3주년 이벤트인지, 아니면 게임 속 다른 재미 요소가 있는지 검증합니다.</p>
+          <a class="done" href="trickle-analysis.html">후속 분석: 트릭컬 리바이브 재미 분석 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>여승호 · ysh07081720@gmail.com</span>
+      <span>모바일인덱스 순위 자료 기반 비공식 개인 분석</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC 모바일 × 레디코어 이벤트 기획서 — 여승호</title>
+<meta name="description" content="트렌드 키워드 '레디코어'를 FC 모바일 시즌 전환기 이벤트로 옮긴 기획서. 신규 클래스 출시 전, 내 보유 선수로 다음 시즌을 미리 설계하고 검증하는 '레디코어 스쿼드 메이커'.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF; --bg-panel:#F5F7FA; --bg-panel-2:#E6EAF0;
+    --ink:#0A0D10; --ink-dim:#262C33; --ink-faint:#444E57;
+    --scale:#2563EB; --scale-dim:#1E3A8A; --gold:#1E3A8A;
+    --green:#0F6B45; --line:#C9D0D8;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif; font-weight:500; line-height:1.7;
+    overflow-x:hidden; word-break:keep-all; overflow-wrap:break-word;
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition-duration:0.01ms !important; scroll-behavior:auto !important; } }
+  ::selection{ background:#BFD3FB; color:var(--ink); }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--scale); outline-offset:3px; }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 32px; }
+  b, strong{ font-weight:600; color:var(--ink); }
+
+  .topbar{ border-bottom:1px solid var(--line); font-size:13.5px; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; padding-top:18px; padding-bottom:18px; gap:16px; }
+  .topbar a{ color:var(--ink-dim); text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s, color .2s; }
+  .topbar a:hover{ color:var(--scale); border-color:var(--scale); }
+  .topbar .where{ color:var(--ink-faint); }
+
+  section{ padding:88px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  section.verdict{ padding:72px 0 80px; }
+
+  /* ---------- HERO ---------- */
+  .eyebrow{ font-size:13.5px; color:var(--ink-dim); margin-bottom:26px; display:flex; align-items:center; gap:12px; }
+  .eyebrow .rule{ width:34px; height:1px; background:var(--scale); }
+  .verdict h1{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:clamp(36px, 6.4vw, 62px); line-height:1.12; letter-spacing:-0.01em; }
+  .verdict .subtitle{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:clamp(20px, 3vw, 28px); color:var(--scale-dim); margin:10px 0 28px; }
+  .lede{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:clamp(19px, 2.6vw, 24px); line-height:1.55; max-width:680px; margin-bottom:40px; }
+
+  .overview{ display:grid; grid-template-columns:repeat(3, 1fr); border-top:1.5px solid var(--ink); }
+  .ov{ padding:18px 18px 18px 0; border-bottom:1px solid var(--line); }
+  .ov + .ov{ padding-left:18px; }
+  .ov:nth-child(3n+1){ padding-left:0; }
+  .ov .k{ font-size:12px; color:var(--ink-faint); margin-bottom:4px; }
+  .ov .v{ font-size:15px; color:var(--ink); line-height:1.55; }
+
+  .changes{ position:relative; margin-top:36px; background:var(--bg-panel); border:1px solid var(--line); padding:24px 28px 22px 30px; }
+  .changes::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg, var(--scale), var(--scale-dim)); }
+  .changes h2{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:18px; margin-bottom:10px; }
+  .changes ul{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:4px 28px; }
+  .changes li{ position:relative; padding-left:18px; font-size:14px; color:var(--ink-dim); }
+  .changes li::before{ content:""; position:absolute; left:0; top:11px; width:8px; height:1px; background:var(--scale); }
+  .disclaimer{ font-size:12.5px; color:var(--ink-faint); margin-top:16px; }
+
+  /* ---------- SECTION ---------- */
+  .section-grid{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:44px; }
+  .section-label{ font-size:14px; color:var(--ink-faint); padding-top:10px; }
+  .section-label .num{ display:block; font-family:'Nanum Myeongjo', serif; font-size:34px; line-height:1; margin-bottom:6px; }
+  .section-title{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:clamp(25px, 3.2vw, 32px); margin-bottom:14px; line-height:1.35; }
+  .section-lead{ font-size:15.5px; color:var(--ink-dim); max-width:620px; margin-bottom:30px; }
+  .sub-title{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:19px; margin:40px 0 14px; }
+  p.body{ font-size:15.5px; color:var(--ink-dim); max-width:640px; margin-bottom:16px; }
+  .note{ font-size:14.5px; color:var(--ink-dim); max-width:640px; margin-top:18px; padding-left:16px; border-left:2px solid var(--green); }
+
+  .callout{ position:relative; margin-top:28px; background:var(--bg-panel); border:1px solid var(--line); padding:22px 26px 22px 28px; }
+  .callout::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--green); }
+  .callout .k{ font-size:12px; color:var(--green); margin-bottom:6px; }
+  .callout p{ font-size:15.5px; color:var(--ink-dim); }
+
+  /* tables */
+  .tbl-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.tbl{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:560px; }
+  .tbl th{ text-align:left; font-size:12px; font-weight:500; color:var(--ink-faint); padding:0 14px 10px 0; border-bottom:1.5px solid var(--ink); white-space:nowrap; }
+  .tbl td{ padding:14px 14px 14px 0; border-bottom:1px solid var(--line); color:var(--ink-dim); vertical-align:top; line-height:1.6; }
+  .tbl td:first-child{ color:var(--ink); font-weight:500; }
+  .tbl tr.hl td{ background:#EEF3FD; }
+  .tbl tr.hl td:first-child{ box-shadow:inset 3px 0 0 var(--scale); padding-left:12px; }
+  .tbl .ours{ color:var(--scale-dim); font-weight:500; }
+
+  /* cards */
+  .cards{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .card{ position:relative; background:var(--bg-panel); border:1px solid var(--line); padding:24px 22px 22px 26px; }
+  .card::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg, var(--scale), var(--scale-dim)); }
+  .card .tag{ display:inline-block; font-size:12px; color:var(--gold); border:1px solid var(--line); background:#fff; padding:1px 9px; margin-bottom:10px; }
+  .card .tag.p1{ color:#fff; background:var(--scale-dim); border-color:var(--scale-dim); }
+  .card h3{ font-family:'Nanum Myeongjo', serif; font-weight:700; font-size:19px; line-height:1.4; margin-bottom:10px; }
+  .card .lbl{ font-size:12px; color:var(--ink-faint); margin-top:10px; }
+  .card p{ font-size:14px; color:var(--ink-dim); }
+
+  /* flow (SVG) */
+  .flow{ margin:8px 0 4px; overflow-x:auto; }
+  .flow svg{ display:block; width:100%; min-width:720px; height:auto; }
+  .flow text{ font-family:'Noto Sans KR', sans-serif; }
+
+  /* screen mock */
+  .mock{ display:grid; grid-template-columns:1fr 1.5fr 1.1fr; grid-template-rows:auto auto; gap:10px; background:var(--bg-panel-2); padding:12px; border:1px solid var(--line); }
+  .mock .zone{ background:#fff; border:1px solid var(--line); padding:14px 16px; min-height:120px; }
+  .mock .zone.bottom{ grid-column:1 / -1; min-height:auto; }
+  .mock .zone.center{ background:#F2F6FE; border-color:#B9CCF6; }
+  .mock .zk{ font-size:12px; color:var(--scale-dim); font-weight:600; margin-bottom:6px; }
+  .mock .zv{ font-size:13.5px; color:var(--ink-dim); line-height:1.6; }
+
+  .must{ list-style:none; counter-reset:m; }
+  .must li{ counter-increment:m; display:grid; grid-template-columns:34px 1fr; gap:10px; padding:16px 0; border-top:1px solid var(--line); }
+  .must li:last-child{ border-bottom:1px solid var(--line); }
+  .must li::before{ content:counter(m, decimal-leading-zero); font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:20px; color:var(--scale); line-height:1.3; }
+  .must h4{ font-size:16px; font-weight:600; margin-bottom:2px; }
+  .must p{ font-size:14.5px; color:var(--ink-dim); }
+
+  /* steps */
+  .steps{ display:grid; grid-template-columns:repeat(4, 1fr); gap:0; border:1px solid var(--line); }
+  .step{ padding:20px 18px; background:#fff; position:relative; }
+  .step + .step{ border-left:1px solid var(--line); }
+  .step:nth-child(1){ background:#F7F9FC; } .step:nth-child(2){ background:#EEF3FD; }
+  .step:nth-child(3){ background:#E2EBFC; } .step:nth-child(4){ background:var(--scale-dim); color:#fff; }
+  .step .s{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:15px; color:var(--scale-dim); }
+  .step:nth-child(4) .s, .step:nth-child(4) .c, .step:nth-child(4) .r, .step:nth-child(4) .rl{ color:#fff; }
+  .step .bar{ height:5px; background:var(--bg-panel-2); margin:10px 0 12px; position:relative; }
+  .step .bar i{ position:absolute; inset:0 auto 0 0; background:var(--scale); }
+  .step:nth-child(4) .bar{ background:rgba(255,255,255,.25); } .step:nth-child(4) .bar i{ background:#fff; }
+  .step .c{ font-size:13.5px; color:var(--ink-dim); min-height:44px; }
+  .step .rl{ font-size:11.5px; color:var(--ink-faint); margin-top:10px; }
+  .step .r{ font-size:14.5px; font-weight:600; color:var(--ink); }
+
+  .checks{ list-style:none; }
+  .checks li{ position:relative; padding:10px 0 10px 26px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-dim); }
+  .checks li:last-child{ border-bottom:1px solid var(--line); }
+  .checks li::before{ content:""; position:absolute; left:2px; top:17px; width:10px; height:6px; border-left:2px solid var(--green); border-bottom:2px solid var(--green); transform:rotate(-45deg); }
+
+  .duo{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .code{ display:inline-block; font-family:Consolas, 'Courier New', monospace; font-size:17px; letter-spacing:.06em; color:var(--scale-dim); background:#fff; border:1.5px dashed var(--scale); padding:6px 14px; margin:4px 0 12px; }
+  .card ol{ list-style:none; counter-reset:o; }
+  .card ol li{ counter-increment:o; position:relative; padding-left:24px; font-size:14px; color:var(--ink-dim); margin-bottom:6px; }
+  .card ol li::before{ content:counter(o); position:absolute; left:0; top:0; font-family:'Nanum Myeongjo', serif; font-weight:800; color:var(--scale); }
+  .card ul{ list-style:none; }
+  .card ul li{ position:relative; padding-left:16px; font-size:14px; color:var(--ink-dim); margin-bottom:6px; }
+  .card ul li::before{ content:""; position:absolute; left:0; top:11px; width:7px; height:1px; background:var(--scale); }
+
+  .uplift{ display:inline-flex; align-items:baseline; gap:10px; font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:28px; color:var(--ink-faint); }
+  .uplift .to{ color:var(--green); }
+  .uplift .arr{ font-family:'Noto Sans KR', sans-serif; font-size:18px; color:var(--ink-faint); }
+
+  /* timeline */
+  .timeline{ list-style:none; position:relative; }
+  .timeline::before{ content:""; position:absolute; left:94px; top:8px; bottom:8px; width:2px; background:var(--line); }
+  .timeline li{ display:grid; grid-template-columns:84px 1fr; gap:28px; padding:12px 0; position:relative; }
+  .timeline li::before{ content:""; position:absolute; left:89px; top:21px; width:12px; height:12px; border-radius:50%; background:#fff; border:2px solid var(--scale); }
+  .timeline li.dday::before{ background:var(--scale-dim); border-color:var(--scale-dim); box-shadow:0 0 0 4px rgba(37,99,235,.18); }
+  .timeline .when{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:16px; text-align:right; padding-top:2px; }
+  .timeline li.dday .when{ color:var(--scale-dim); }
+  .timeline .what{ font-size:15px; color:var(--ink); }
+  .timeline .why{ font-size:13px; color:var(--ink-faint); }
+
+  /* KPI */
+  .kpis{ display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
+  .kpi{ background:var(--bg-panel); border:1px solid var(--line); padding:18px 16px; display:flex; flex-direction:column; }
+  .kpi.core{ background:#EEF3FD; border-color:#B9CCF6; }
+  .kpi .t{ font-size:11.5px; color:var(--scale-dim); font-weight:600; }
+  .kpi .n{ font-family:'Nanum Myeongjo', serif; font-weight:800; font-size:28px; line-height:1.15; color:var(--ink); margin:8px 0 8px; }
+  .kpi .n small{ font-size:15px; }
+  .kpi .m{ font-size:13px; color:var(--ink-dim); line-height:1.5; flex:1; }
+  .kpi .w{ font-size:11.5px; color:var(--ink-faint); margin-top:10px; }
+
+  .review{ list-style:none; margin-top:10px; }
+  .review li{ position:relative; padding:10px 0 10px 26px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-dim); }
+  .review li:last-child{ border-bottom:1px solid var(--line); }
+  .review li::before{ content:"?"; position:absolute; left:0; top:11px; width:17px; height:17px; border-radius:50%; border:1.5px solid var(--ink-faint); font-size:11px; line-height:14px; text-align:center; color:var(--ink-faint); font-weight:700; }
+
+  footer{ padding:32px 0 48px; font-size:12.5px; color:var(--ink-faint); border-top:1px solid var(--line); }
+  .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  @media (max-width:900px){
+    .section-grid{ grid-template-columns:1fr; gap:16px; }
+    .section-label{ display:flex; align-items:center; gap:12px; padding-top:0; }
+    .section-label .num{ margin-bottom:0; }
+    .kpis{ grid-template-columns:repeat(3, 1fr); }
+  }
+  @media (max-width:720px){
+    .wrap{ padding:0 20px; }
+    section{ padding:60px 0; }
+    section.verdict{ padding:50px 0 60px; }
+    .topbar .where{ display:none; }
+    .overview{ grid-template-columns:1fr 1fr; }
+    .ov, .ov + .ov, .ov:nth-child(3n+1){ padding:14px 12px 14px 0; }
+    .changes ul{ grid-template-columns:1fr; }
+    .cards, .duo{ grid-template-columns:1fr; }
+    .mock{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr 1fr; }
+    .step:nth-child(3){ border-left:none; }
+    .step:nth-child(n+3){ border-top:1px solid var(--line); }
+    .kpis{ grid-template-columns:1fr 1fr; }
+    .timeline::before{ left:70px; }
+    .timeline li{ grid-template-columns:60px 1fr; gap:26px; }
+    .timeline li::before{ left:65px; }
+    .timeline .when{ font-size:14px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="이동">
+    <div class="wrap">
+      <a href="index.html#project">포트폴리오로 돌아가기</a>
+      <span class="where">프로젝트 / FC 모바일 × 레디코어 이벤트 기획서</span>
+    </div>
+  </nav>
+
+  <main>
+
+  <section class="verdict" id="overview">
+    <div class="wrap">
+      <div class="eyebrow"><span class="rule"></span>이벤트 기획서 · 2026.09 · FC 모바일 × 레디코어</div>
+      <h1>레디코어 스쿼드 메이커</h1>
+      <p class="subtitle">— 승리를 예약하라</p>
+      <p class="lede">신규 클래스 출시 전, 내 보유 선수로 다음 시즌을 미리 살아 보게 한다.</p>
+
+      <div class="overview">
+        <div class="ov"><div class="k">선정 트렌드</div><div class="v">레디코어(Ready-core)<br>『트렌드 코리아 2026』 4번째 키워드</div></div>
+        <div class="ov"><div class="k">대상 게임</div><div class="v">FC 모바일</div></div>
+        <div class="ov"><div class="k">이벤트명</div><div class="v">레디코어 스쿼드 메이커 — 승리를 예약하라</div></div>
+        <div class="ov"><div class="k">운영 기간</div><div class="v">신규 클래스 출시 D-14 ~ D+7 (총 3주)</div></div>
+        <div class="ov"><div class="k">주 채널</div><div class="v">인게임 (웹은 열람·공유 전용 보조 채널)</div></div>
+        <div class="ov"><div class="k">작성</div><div class="v">2026-09-17 · 여승호</div></div>
+      </div>
+
+      <div class="changes">
+        <h2>1차안 대비 변경점</h2>
+        <ul>
+          <li>상시 기능에 가깝던 시뮬레이터를 시즌 전환기 한정 이벤트로 시점 고정</li>
+          <li>웹 중심 → 인게임 중심으로 전환, 웹은 보조로 축소</li>
+          <li>BM 연계 동선(위시리스트 → 팩·이적시장) 신설</li>
+          <li>챌린지 보상을 완주형에서 달성률 단계형으로 변경</li>
+          <li>신규 게시판 대신 청사진 코드 공유 + 사전 예측 이벤트로 대체</li>
+          <li>KPI, 리스크 대응 항목 추가</li>
+        </ul>
+      </div>
+      <p class="disclaimer">이 문서는 개인이 작성한 비공식 기획안이며, 넥슨·EA의 실제 이벤트나 계획과 관련이 없습니다.</p>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">01</span>기획 배경</div>
+      <div>
+        <h2 class="section-title">레디코어의 본질은 도구가 아니라 통제감</h2>
+        <p class="body">레디코어의 본질은 노션·엑셀이라는 도구가 아니라 <b>통제감</b>입니다. 불확실한 미래에 시간과 돈을 낭비하는 대신, 예행연습으로 미래의 경험을 현재로 당겨와 손해를 줄이려는 심리입니다.</p>
+        <p class="body">FC 모바일의 시즌 전환기는 이 불안이 가장 커지는 구간입니다.</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>유저가 겪는 문제</th><th>현재 상태</th><th>이벤트가 주는 것</th></tr></thead>
+            <tbody>
+              <tr><td>신규 클래스가 나와도 내 스쿼드가 어떻게 바뀔지 모름</td><td>감으로 추측하거나 외부 계산기를 켬</td><td class="ours">내 보유 선수 기준 사전 시뮬레이션</td></tr>
+              <tr><td>팩을 질렀는데 쓸모없는 선수가 나옴</td><td>구매 후회 → 이탈</td><td class="ours">목표 스쿼드를 먼저 설계한 뒤 필요한 것만 구매</td></tr>
+              <tr><td>시즌 초 한 달간 스쿼드 세팅에만 시간을 씀</td><td>피로 누적</td><td class="ours">출시 전에 설계 완료, 출시일엔 실행만</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <div class="k">해결하려는 사업 과제</div>
+          <p>시즌 전환기는 휴면 유저 복귀와 팩 매출이 몰리는 구간이지만, 출시 당일까지 유저가 게임을 켤 이유가 없습니다. 이 이벤트의 목적은 <b>출시 전 2주를 체류 구간으로 바꾸는 것</b>입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="target">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">02</span>타겟 유저</div>
+      <div>
+        <h2 class="section-title">누가, 무엇을 얻는가</h2>
+        <p class="section-lead">세 세그먼트가 같은 이벤트에서 서로 다른 것을 얻도록 설계했습니다.</p>
+        <div class="cards">
+          <div class="card">
+            <span class="tag p1">1순위</span>
+            <h3>헤비 랭커</h3>
+            <p>이미 외부 계산기를 쓰고, 케미·전술 최적화에 시간을 투자합니다.</p>
+            <div class="lbl">이 이벤트에서 얻는 것</div>
+            <p><b>내 인벤토리 기반 정확한 수치</b>, 커뮤니티 내 인증</p>
+          </div>
+          <div class="card">
+            <span class="tag p1">1순위</span>
+            <h3>시즌마다 돌아오는 복귀 유저</h3>
+            <p>신규 클래스 소식에 반응하지만 뭘 사야 할지 모릅니다.</p>
+            <div class="lbl">이 이벤트에서 얻는 것</div>
+            <p><b>복귀 전 목표 설정</b>, 구매 실패 회피</p>
+          </div>
+          <div class="card">
+            <span class="tag">2순위</span>
+            <h3>라이트 유저</h3>
+            <p>스쿼드 세팅이 어렵고 귀찮습니다.</p>
+            <div class="lbl">이 이벤트에서 얻는 것</div>
+            <p><b>추천 스쿼드 코드 복사 한 번</b>으로 세팅 완료</p>
+          </div>
+        </div>
+        <p class="note">라이트 유저는 직접 설계하지 않습니다. 이들은 <b>청사진 코드를 복사해 쓰는 쪽</b>으로 설계해야 이벤트 참여율이 유지됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="diff">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">03</span>차별점</div>
+      <div>
+        <h2 class="section-title">“외부 계산기랑 뭐가 다른가”</h2>
+        <p class="section-lead">유저는 이미 외부 스쿼드 빌더와 케미 계산기를 씁니다. 공식으로 만드는 이유는 하나입니다. <b>외부 툴은 내가 실제로 무엇을 가졌는지 모릅니다.</b></p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>항목</th><th>외부 스쿼드 빌더</th><th>레디코어 스쿼드 메이커</th></tr></thead>
+            <tbody>
+              <tr><td>선수 풀</td><td>전체 선수 DB (가상)</td><td class="ours">내 보유 선수 + 이적시장 시세</td></tr>
+              <tr><td>케미 계산</td><td>공개 수치 기반 추정</td><td class="ours">실제 내부 로직 그대로</td></tr>
+              <tr><td>승률 예측</td><td>없음</td><td class="ours">유사 스쿼드의 실제 매치 결과 기반</td></tr>
+              <tr class="hl"><td>결과 활용</td><td>눈으로 보고 끝</td><td class="ours">인게임 스쿼드로 1탭 적용</td></tr>
+              <tr class="hl"><td>부족 선수 처리</td><td>직접 검색</td><td class="ours">위시리스트 → 획득 경로 연결</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">강조한 마지막 두 줄이 이 기획의 존재 이유입니다. 시뮬레이션이 <b>실행으로 이어지지 않으면</b> 외부 툴과 차이가 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="structure">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">04</span>이벤트 구조</div>
+      <div>
+        <h2 class="section-title">설계 → 검증 → 공유</h2>
+        <p class="section-lead">3단계 퍼널이며, 각 단계가 다음 단계의 입구가 됩니다.</p>
+
+        <div class="flow" role="img" aria-label="이벤트 흐름도: 신규 클래스 스펙 선공개, 스쿼드 메이커 설계, 보유 선수로 완성 가능 여부 판단. 가능하면 챌린지 검증 경기, 부족하면 위시리스트 등록 후 팩·이적시장을 거쳐 챌린지로. 이후 청사진 코드 공유, 출시일 스쿼드 1탭 적용.">
+          <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444E57"/></marker>
+              <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F6B45"/></marker>
+            </defs>
+            <g font-size="13" text-anchor="middle" fill="#0A0D10">
+              <!-- main lane -->
+              <rect x="4" y="40" width="112" height="56" fill="#F5F7FA" stroke="#C9D0D8"/>
+              <text x="60" y="64">신규 클래스</text><text x="60" y="82">스펙 선공개</text>
+
+              <rect x="146" y="40" width="112" height="56" fill="#F5F7FA" stroke="#C9D0D8"/>
+              <text x="202" y="64">스쿼드 메이커</text><text x="202" y="82">설계</text>
+
+              <polygon points="350,24 412,68 350,112 288,68" fill="#fff" stroke="#1E3A8A" stroke-width="1.5"/>
+              <text x="350" y="64" font-size="12">보유 선수로</text><text x="350" y="80" font-size="12">완성 가능?</text>
+
+              <rect x="470" y="40" width="112" height="56" fill="#EEF3FD" stroke="#2563EB"/>
+              <text x="526" y="64">챌린지</text><text x="526" y="82">검증 경기</text>
+
+              <rect x="612" y="40" width="112" height="56" fill="#EEF3FD" stroke="#2563EB"/>
+              <text x="668" y="64">청사진 코드</text><text x="668" y="82">공유</text>
+
+              <rect x="754" y="40" width="140" height="56" fill="#1E3A8A" stroke="#1E3A8A"/>
+              <text x="824" y="64" fill="#fff">출시일</text><text x="824" y="82" fill="#fff">스쿼드 1탭 적용</text>
+
+              <!-- branch lane -->
+              <rect x="294" y="200" width="112" height="56" fill="#fff" stroke="#0F6B45" stroke-width="1.5"/>
+              <text x="350" y="224">위시리스트</text><text x="350" y="242">등록</text>
+
+              <rect x="470" y="200" width="112" height="56" fill="#fff" stroke="#0F6B45" stroke-width="1.5"/>
+              <text x="526" y="224">팩 · 이적시장</text><text x="526" y="242" font-size="11.5" fill="#0F6B45">구매 동선의 입구</text>
+            </g>
+            <g stroke="#444E57" stroke-width="1.5" fill="none">
+              <line x1="116" y1="68" x2="144" y2="68" marker-end="url(#ar)"/>
+              <line x1="258" y1="68" x2="286" y2="68" marker-end="url(#ar)"/>
+              <line x1="412" y1="68" x2="468" y2="68" marker-end="url(#ar)"/>
+              <line x1="582" y1="68" x2="610" y2="68" marker-end="url(#ar)"/>
+              <line x1="724" y1="68" x2="752" y2="68" marker-end="url(#ar)"/>
+            </g>
+            <g stroke="#0F6B45" stroke-width="1.5" fill="none">
+              <line x1="350" y1="112" x2="350" y2="198" marker-end="url(#arb)"/>
+              <line x1="406" y1="228" x2="468" y2="228" marker-end="url(#arb)"/>
+              <line x1="526" y1="200" x2="526" y2="98" marker-end="url(#arb)"/>
+            </g>
+            <g font-size="12" font-weight="600">
+              <text x="440" y="60" text-anchor="middle" fill="#1E3A8A">가능</text>
+              <text x="362" y="160" fill="#0F6B45">부족</text>
+            </g>
+          </svg>
+        </div>
+        <p class="note">부족한 선수가 나오는 경로(위시리스트 → 팩·이적시장)가 막다른 길이 아니라 <b>구매 동선의 입구</b>라는 점이 1차안과 가장 큰 차이입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="maker">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">05</span>세부 기능 1</div>
+      <div>
+        <h2 class="section-title">레디코어 스쿼드 메이커</h2>
+        <p class="section-lead">인게임 이벤트 탭에 들어가는 스쿼드 설계 도구입니다. 노션·엑셀 대시보드를 연상시키는 표 형태 UI를 쓰되, 핵심은 외형이 아니라 <b>미래 결과를 미리 보여주는 것</b>입니다.</p>
+
+        <h3 class="sub-title" style="margin-top:0">화면 구성</h3>
+        <div class="mock" aria-label="화면 구성 와이어프레임">
+          <div class="zone"><div class="zk">좌측 · 선수 풀</div><div class="zv">내 보유 선수 + 신규 클래스 선공개 선수 + 이적시장 시세</div></div>
+          <div class="zone center"><div class="zk">중앙 · 포메이션</div><div class="zv">드래그로 배치, 실시간 케미 수치 갱신</div></div>
+          <div class="zone"><div class="zk">우측 · 리포트</div><div class="zv">예상 OVR, 포지션별 강약, 예상 승률, 약점 한 줄 진단</div></div>
+          <div class="zone bottom"><div class="zk">하단</div><div class="zv">부족 선수 목록 + 예상 소요 BP/코인</div></div>
+        </div>
+
+        <h3 class="sub-title">리포트에 반드시 들어가야 하는 것</h3>
+        <ol class="must">
+          <li><div><h4>예상 승률</h4><p>유사 스쿼드 구성의 실제 매치 결과 통계 기반. 단순 OVR 합산이 아니어야 합니다.</p></div></li>
+          <li><div><h4>약점 진단 한 줄</h4><p>“중원 수비 가담이 낮아 역습에 취약”처럼 문장으로. 수치만으로는 통제감이 생기지 않습니다.</p></div></li>
+          <li><div><h4>상대 티어별 시뮬레이션</h4><p>같은 스쿼드가 상위 10% 유저를 만났을 때의 예상 결과. 미래를 미리 사는 감각의 핵심 장치입니다.</p></div></li>
+          <li><div><h4>1안/2안 비교 뷰</h4><p>레디코어 세대가 엑셀로 하는 시나리오 비교를 그대로 옮긴 것. 최대 3안까지 저장합니다.</p></div></li>
+        </ol>
+
+        <div class="callout">
+          <div class="k">웹의 역할 — 열람·공유 전용</div>
+          <p>모바일 유저를 브라우저로 빼내면 이탈이 발생합니다. 웹에서는 저장된 청사진을 큰 화면으로 보고 링크로 공유하는 것만 지원하고, <b>편집은 인게임에서만</b> 가능하게 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenge">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">06</span>세부 기능 2</div>
+      <div>
+        <h2 class="section-title">완벽한 준비 챌린지</h2>
+        <p class="section-lead">설계한 청사진을 실제로 구현해 가는 과정에 보상을 붙입니다. 1차안의 “계획대로 구현하면 보상”은 성립하지 않습니다. 대부분의 유저는 계획한 선수를 다 갖지 못하기 때문입니다.</p>
+
+        <h3 class="sub-title" style="margin-top:0">달성률 단계 보상</h3>
+        <div class="steps">
+          <div class="step"><div class="s">1단계</div><div class="bar"><i style="width:10%"></i></div><div class="c">청사진 저장 완료</div><div class="rl">보상</div><div class="r">이벤트 참여 코인 ×3</div></div>
+          <div class="step"><div class="s">2단계</div><div class="bar"><i style="width:50%"></i></div><div class="c">청사진 대비 달성률 50%</div><div class="rl">보상</div><div class="r">선수 선택팩 (하위 등급)</div></div>
+          <div class="step"><div class="s">3단계</div><div class="bar"><i style="width:80%"></i></div><div class="c">달성률 80% + 검증 경기 3회</div><div class="rl">보상</div><div class="r">강화 재료 세트</div></div>
+          <div class="step"><div class="s">4단계</div><div class="bar"><i style="width:100%"></i></div><div class="c">달성률 100% + 검증 경기 5회</div><div class="rl">보상</div><div class="r">신규 클래스 선수팩</div></div>
+        </div>
+        <p class="note">달성률은 <b>포지션별 목표 OVR 충족 여부</b>로 계산합니다. 특정 선수 지정이 아니라 조건 충족 방식이어야 저과금 유저도 진입할 수 있습니다.</p>
+
+        <h3 class="sub-title">어뷰징 방지 — 승패가 아니라 행동을 조건으로</h3>
+        <p class="body">승리 조건을 넣으면 지인 매칭, 고의 패배 등 어뷰징이 즉시 발생합니다.</p>
+        <ul class="checks">
+          <li>검증 경기는 승패 무관, 경기 완주 여부만 판정</li>
+          <li>친선 경기는 중도 종료 시 미인정, AI 매치는 난이도 하한선 설정</li>
+          <li>동일 상대 반복 매칭은 1일 2회까지만 카운트</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="share">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">07</span>세부 기능 3</div>
+      <div>
+        <h2 class="section-title">청사진 공유 &amp; 사전 예측</h2>
+        <p class="section-lead">1차안의 신규 게시판은 운영·모니터링 비용이 크고 3주 이벤트로 활성화시키기 어렵습니다. 두 가지로 대체합니다.</p>
+        <div class="duo">
+          <div class="card">
+            <span class="tag">8-1</span>
+            <h3>청사진 코드 공유</h3>
+            <p>스쿼드 설계를 짧은 문자열 코드로 변환해 어디서든 붙여넣게 합니다.</p>
+            <span class="code">FCR-7K2M-9XQ</span>
+            <ul>
+              <li>코드 입력 시 인게임에서 해당 스쿼드를 즉시 불러오기</li>
+              <li>집계는 게임 내부에서만 — 코드별 복사 횟수 기준 주간 랭킹</li>
+              <li>커뮤니티·유튜브·스트리머가 자연스럽게 유통 채널이 됨. 게시판 없이 확산을 얻는 구조</li>
+              <li>라이트 유저의 주 진입로. 복사 한 번으로 세팅이 끝나 참여 장벽이 거의 없음</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">8-2</span>
+            <h3>사전 예측 이벤트</h3>
+            <p>레디코어의 예행연습 속성을 가장 직접적으로 쓰는 장치입니다.</p>
+            <ol>
+              <li>신규 클래스 선수 5인의 OVR과 주요 능력치를 출시 전에 예측 제출</li>
+              <li>출시 후 적중률로 등급 산정, 보상 차등 지급</li>
+              <li>예측 분포를 공개해 “다른 유저들은 이렇게 봤다”를 보여줌</li>
+            </ol>
+            <p style="margin-top:10px">출시 전 화제성, 출시일 복귀 트리거, 준비하는 재미가 한 번에 붙습니다. 운영 비용은 <b>폼 하나와 정산 로직</b>뿐이라 게시판보다 훨씬 가볍습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bm">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">08</span>BM 연계</div>
+      <div>
+        <h2 class="section-title">시뮬레이터는 양날의 검</h2>
+        <p class="section-lead">“이 선수 없어도 되겠다”를 알려주면 구매를 억제합니다. 반대로 설계하면 구매 동선의 시작점이 됩니다. 1차안에 없던 부분이고, 사업 검토에서 가장 먼저 물어보는 지점입니다.</p>
+
+        <h3 class="sub-title" style="margin-top:0">위시리스트 동선</h3>
+        <p class="body">청사진 저장 시 부족한 선수가 자동으로 위시리스트에 등록되고, 각 선수마다 획득 경로가 붙습니다.</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>획득 경로</th><th>노출 정보</th><th>연결</th></tr></thead>
+            <tbody>
+              <tr><td>이적시장</td><td>현재 시세, 내 보유 코인 대비 부족분</td><td class="ours">검색 결과로 바로 이동</td></tr>
+              <tr><td>선수팩</td><td>해당 선수 포함 팩, 등장 확률</td><td class="ours">상점 해당 상품으로 이동</td></tr>
+              <tr><td>교환·임무</td><td>필요 재료와 현재 보유량</td><td class="ours">임무 탭으로 이동</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">설계 원칙</h3>
+        <ol class="must">
+          <li><div><h4>구매를 권하지 않는다</h4><p>내 계획에 무엇이 빠졌는지만 보여줍니다. 결정은 유저가 합니다.</p></div></li>
+          <li><div><h4>구매의 결과를 수치로</h4><p>“이 선수를 넣으면 예상 승률이” <span class="uplift"><span>47%</span><span class="arr">→</span><span class="to">56%</span></span></p></div></li>
+          <li><div><h4>이적시장 먼저</h4><p>부족분이 코인으로 메울 수 있는 범위면 이적시장을 먼저 노출합니다. 팩부터 들이밀면 신뢰를 잃습니다.</p></div></li>
+          <li><div><h4>위시리스트는 이벤트 후에도 유지</h4><p>이벤트가 끝나도 구매 동선은 남습니다.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">09</span>운영 일정</div>
+      <div>
+        <h2 class="section-title">출시 전 2주, 출시 후 1주</h2>
+        <p class="section-lead">선공개 범위는 5인으로 제한합니다. 전체를 공개하면 출시일의 기대감이 사라집니다.</p>
+        <ul class="timeline">
+          <li><div class="when">D-14</div><div><div class="what">신규 클래스 선수 5인 스펙 선공개, 스쿼드 메이커 오픈</div><div class="why">설계 시작, 화제성 확보</div></div></li>
+          <li><div class="when">D-14<br>~ D-8</div><div><div class="what">사전 예측 이벤트 접수</div><div class="why">출시 전 체류 유도</div></div></li>
+          <li><div class="when">D-10</div><div><div class="what">청사진 코드 공유 기능 오픈</div><div class="why">커뮤니티 확산 시작</div></div></li>
+          <li><div class="when">D-7</div><div><div class="what">예측 분포 중간 공개, 인기 청사진 TOP 10 공개</div><div class="why">2차 화제성</div></div></li>
+          <li><div class="when">D-3</div><div><div class="what">위시리스트 기반 한정 팩 오픈</div><div class="why">구매 전환</div></div></li>
+          <li class="dday"><div class="when">D-Day</div><div><div class="what">신규 클래스 출시, 청사진 1탭 적용 기능 활성화</div><div class="why">출시일 접속 극대화</div></div></li>
+          <li><div class="when">D+1<br>~ D+7</div><div><div class="what">챌린지 달성률 집계, 예측 적중 보상 지급</div><div class="why">초기 리텐션 유지</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kpi">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">10</span>KPI</div>
+      <div>
+        <h2 class="section-title">참여자와 미참여자를 나눠서 본다</h2>
+        <p class="section-lead">시즌 초에는 어차피 지표가 오르기 때문에, 전체 수치만 보면 이벤트 효과인지 시즌 효과인지 구분할 수 없습니다.</p>
+        <div class="kpis">
+          <div class="kpi core"><div class="t">핵심</div><div class="n">+20<small>%</small></div><div class="m">출시일 DAU<br>(직전 시즌 출시일 대비)</div><div class="w">D-Day</div></div>
+          <div class="kpi core"><div class="t">핵심</div><div class="n">+15<small>%p</small></div><div class="m">참여자 D+7 잔존율<br>(미참여자 대비)</div><div class="w">D+7</div></div>
+          <div class="kpi"><div class="t">매출</div><div class="n">12<small>%</small></div><div class="m">위시리스트 경유 팩·이적시장 구매 전환율</div><div class="w">D-14 ~ D+7</div></div>
+          <div class="kpi"><div class="t">참여</div><div class="n">35<small>%</small></div><div class="m">청사진 저장 유저 비율<br>(기간 내 접속자 중)</div><div class="w">D+7</div></div>
+          <div class="kpi"><div class="t">확산</div><div class="n">10<small>만 회</small></div><div class="m">청사진 코드 외부 입력 횟수 (누적)</div><div class="w">D+7</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="wrap section-grid">
+      <div class="section-label"><span class="num">11</span>리스크</div>
+      <div>
+        <h2 class="section-title">리스크 및 대응</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>리스크</th><th>발생 시 영향</th><th>대응</th></tr></thead>
+            <tbody>
+              <tr><td>시뮬레이터가 구매를 억제</td><td>“안 사도 되겠다” 판단 → 매출 감소</td><td class="ours">승률 상승폭을 수치로 제시해 구매의 가치를 보이게 함</td></tr>
+              <tr><td>예상 승률이 실제와 크게 어긋남</td><td>신뢰 붕괴, 커뮤니티 역풍</td><td class="ours">단일 수치 대신 구간(예: 45~55%)으로 표기, 표본 수 병기</td></tr>
+              <tr><td>준비가 노동이 됨</td><td>라이트 유저 이탈</td><td class="ours">추천 청사진 3종 기본 제공, 복사 한 번으로 완료 가능</td></tr>
+              <tr><td>스펙 선공개로 출시일 기대감 소진</td><td>출시일 DAU 하락</td><td class="ours">선공개는 5인 한정, 나머지는 당일 공개</td></tr>
+              <tr><td>청사진 코드로 메타 획일화</td><td>스쿼드 다양성 저하</td><td class="ours">랭킹을 복사 횟수 단일 기준이 아니라 포메이션별로 분리 집계</td></tr>
+              <tr><td>웹 연동 이탈</td><td>퍼널 중간 이탈</td><td class="ours">웹은 열람 전용, 편집은 인게임 전용으로 고정</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">남은 검토 사항</h3>
+        <ul class="review">
+          <li>예상 승률 산출에 필요한 매치 데이터 표본이 시즌 전환기에 충분한지 (직전 시즌 데이터 활용 여부)</li>
+          <li>신규 클래스 스펙 선공개가 밸런스 팀·본사 정책상 가능한지</li>
+          <li>청사진 코드의 외부 유통을 공식 허용할 경우의 약관 검토</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>여승호 · ysh07081720@gmail.com</span>
+      <span>FC 모바일 비공식 개인 이벤트 기획안</span>
+    </div>
+  </footer>
+
+</body>
+</html>

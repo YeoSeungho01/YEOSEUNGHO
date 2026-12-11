@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>도깨비의세계 출시 초기 흥행 분석 — 여승호</title>
+<meta name="description" content="도깨비의세계가 2026년 11월 5일 무렵 한국 구글 플레이와 애플 앱스토어에서 몇 위였는지, 왜 인기가 있었는지를 보도와 순위 자료로 조사한 보고서.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FFFFFF;
+    --bg-panel: #F5F7FA;
+    --bg-panel-2: #E6EAF0;
+    --ink: #0A0D10;          /* 검정 */
+    --ink-dim: #262C33;      /* 회색 */
+    --ink-faint: #444E57;    /* 회색(보조) */
+    --scale: #2563EB;        /* 파랑: 링크·개선안 */
+    --scale-dim: #1E3A8A;    /* 군청 */
+    --gold: #1E3A8A;         /* 군청: 태그 */
+    --green: #0F6B45;        /* 초록: 좋아한 부분 */
+    --green-dim: #0A4A30;
+    --rust: #1E3A8A;         /* 군청: 싫어한 부분 */
+    --rust-dim: #9AA5B1;     /* 회색: 이전 시기 */
+    --line: #C9D0D8;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    font-weight:500;
+    line-height:1.7;
+    overflow-x:hidden;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  ::selection{ background:#BFD3FB; color:var(--ink); }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--scale); outline-offset:3px; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- TOP BAR ---------- */
+
+  .topbar{
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .topbar .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:18px;
+    padding-bottom:18px;
+    gap:16px;
+  }
+  .topbar a{
+    color:var(--ink-dim);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .topbar a:hover{ color:var(--scale); border-color:var(--scale); }
+  .topbar .where{ color:var(--ink-faint); }
+
+  /* ---------- VERDICT (맨 위 결론) ---------- */
+
+  .verdict{
+    position:relative;
+    padding:72px 0 88px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+
+  .verdict .wrap{ position:relative; z-index:2; }
+
+  .eyebrow{
+    font-size:13.5px;
+    letter-spacing:0.02em;
+    color:var(--ink-dim);
+    margin-bottom:26px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow .rule{ width:34px; height:1px; background:var(--scale); }
+
+  .verdict h1{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:800;
+    font-size:clamp(38px, 7vw, 68px);
+    line-height:1.1;
+    letter-spacing:-0.01em;
+    margin-bottom:30px;
+  }
+
+  .lede{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:700;
+    font-size:clamp(20px, 3vw, 27px);
+    line-height:1.55;
+    max-width:640px;
+    margin-bottom:14px;
+  }
+  .lede-sub{
+    font-size:15.5px;
+    color:var(--ink-dim);
+    max-width:560px;
+    margin-bottom:48px;
+  }
+
+  .duo{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+
+  .pane{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:30px 28px 26px;
+  }
+  .pane::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:3px; height:100%;
+  }
+  .pane-pos::before{ background:linear-gradient(180deg, var(--green), var(--green-dim)); }
+  .pane-neg::before{ background:linear-gradient(180deg, var(--rust), #3B5BB5); }
+
+  .pane h2{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:700;
+    font-size:20px;
+    margin-bottom:6px;
+  }
+  .pane .pane-sub{
+    font-size:12.5px;
+    color:var(--ink-faint);
+    margin-bottom:18px;
+  }
+
+  .rows{ list-style:none; }
+  .rows li{
+    display:grid;
+    grid-template-columns:22px 1fr auto;
+    gap:12px;
+    align-items:baseline;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+  }
+  .rows .rank{
+    font-family:'Nanum Myeongjo', serif;
+    font-size:16px;
+    color:var(--ink-faint);
+  }
+  .rows .name{ font-size:16px; color:var(--ink); font-weight:500; }
+  .rows .desc{ font-size:13px; color:var(--ink-dim); margin-top:2px; line-height:1.55; }
+  .rows .pct{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:800;
+    font-size:30px;
+    line-height:1;
+  }
+  .rows .pct small{ font-size:15px; font-weight:700; margin-left:1px; }
+  .pane-pos .pct{ color:var(--green); }
+  .pane-neg .pct{ color:var(--rust); }
+
+  .duo-note{
+    font-size:12.5px;
+    color:var(--ink-faint);
+    margin-top:14px;
+  }
+
+  .fixes{
+    margin-top:56px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+  }
+  .fixes h2{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:700;
+    font-size:22px;
+    margin-bottom:6px;
+  }
+  .fixes .fixes-sub{ font-size:14px; color:var(--ink-dim); margin-bottom:22px; }
+  .fix-list{ list-style:none; }
+  .fix-list li{
+    display:grid;
+    grid-template-columns:22px 1fr;
+    gap:12px;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+  }
+  .fix-list .rank{ font-family:'Nanum Myeongjo', serif; color:var(--ink-faint); font-size:16px; }
+  .fix-list a{
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:500;
+    font-size:16px;
+    border-bottom:1px solid transparent;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .fix-list a:hover{ color:var(--scale); border-color:var(--scale); }
+  .fix-list p{ font-size:14px; color:var(--ink-dim); margin-top:2px; }
+
+  /* ---------- SECTIONS ---------- */
+
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  section.verdict{ padding:72px 0 88px; }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-grid{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:48px;
+  }
+  .section-label{
+    font-size:14px;
+    color:var(--ink-faint);
+    padding-top:10px;
+  }
+  .section-title{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:700;
+    font-size:clamp(26px, 3.4vw, 34px);
+    margin-bottom:14px;
+    line-height:1.35;
+  }
+  .section-lead{
+    font-size:15.5px;
+    color:var(--ink-dim);
+    max-width:560px;
+    margin-bottom:36px;
+  }
+
+  /* ---------- BAR CHARTS ---------- */
+
+  .chart + .chart{ margin-top:52px; }
+  .chart-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .chart-title{ font-size:16px; font-weight:500; }
+  .chart-n{ font-size:12.5px; color:var(--ink-faint); }
+
+  .bar-row{
+    display:grid;
+    grid-template-columns:190px 1fr 92px;
+    gap:16px;
+    align-items:center;
+    padding:9px 0;
+    border-top:1px solid var(--line);
+  }
+  .bar-row:last-child{ border-bottom:1px solid var(--line); }
+  .bar-label{ font-size:14.5px; color:var(--ink); }
+  .bar{
+    height:10px;
+    background:var(--bg-panel-2);
+    position:relative;
+    overflow:hidden;
+  }
+  .bar > i{
+    position:absolute;
+    inset:0 auto 0 0;
+    width:var(--w);
+    background:var(--green);
+    transform-origin:left center;
+  }
+  .neg .bar > i{ background:var(--rust); }
+  .bar-val{ font-size:13px; color:var(--ink-dim); text-align:right; white-space:nowrap; }
+  .bar-val b{ font-weight:500; color:var(--ink); }
+
+  .js .bar > i{ transform:scaleX(0); transition:transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .js .chart.in .bar > i{ transform:scaleX(1); }
+
+  /* trend (paired bars) */
+  .trend-row{
+    padding:16px 0;
+    border-top:1px solid var(--line);
+  }
+  .trend-row:last-child{ border-bottom:1px solid var(--line); }
+  .trend-name{ font-size:14.5px; margin-bottom:10px; }
+  .trend-line{
+    display:grid;
+    grid-template-columns:76px 1fr 48px;
+    gap:14px;
+    align-items:center;
+    margin-bottom:6px;
+  }
+  .trend-line:last-child{ margin-bottom:0; }
+  .trend-line .when{ font-size:12.5px; color:var(--ink-faint); }
+  .trend-line .v{ font-size:13px; color:var(--ink-dim); text-align:right; }
+  .trend-line.old .bar > i{ background:var(--rust-dim); }
+  .trend-line.now .bar > i{ background:var(--rust); }
+  .trend-line.now .v{ color:var(--ink); font-weight:500; }
+
+  /* ---------- FINDINGS ---------- */
+
+  .finding{
+    padding:26px 0;
+    border-top:1px solid var(--line);
+    max-width:600px;
+  }
+  .finding:first-of-type{ border-top:none; padding-top:0; }
+  .finding h3{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:700;
+    font-size:20px;
+    line-height:1.45;
+    margin-bottom:10px;
+  }
+  .finding p{ font-size:15.5px; color:var(--ink-dim); }
+  .finding p b{ color:var(--ink); font-weight:500; }
+
+  /* ---------- SOLUTION CARDS ---------- */
+
+  .solution + .solution{ margin-top:28px; }
+  .solution{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:36px 36px 32px;
+    scroll-margin-top:24px;
+  }
+  .solution::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:3px; height:100%;
+    background:linear-gradient(180deg, var(--scale), var(--scale-dim));
+  }
+  .solution-status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    color:var(--scale);
+    margin-bottom:14px;
+  }
+  .solution-status .dot{
+    width:6px; height:6px;
+    background:var(--scale);
+    border-radius:50%;
+    box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+  }
+  .solution h3{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:700;
+    font-size:clamp(22px, 3vw, 28px);
+    margin-bottom:6px;
+  }
+  .solution .problem{
+    font-size:14.5px;
+    color:var(--ink-dim);
+    margin-bottom:22px;
+    max-width:620px;
+  }
+  .solution .label{
+    font-size:12px;
+    color:var(--ink-faint);
+    margin-bottom:12px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+  }
+  .solution ul{ list-style:none; }
+  .solution li{
+    position:relative;
+    padding-left:20px;
+    font-size:15px;
+    color:var(--ink-dim);
+    margin-bottom:10px;
+  }
+  .solution li:last-child{ margin-bottom:0; }
+  .solution li::before{
+    content:"";
+    position:absolute;
+    left:0; top:11px;
+    width:8px; height:1px;
+    background:var(--scale);
+  }
+  .solution li b{ color:var(--ink); font-weight:500; }
+
+  .evidence-tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:0 0 22px;
+  }
+  .tag{
+    font-size:12.5px;
+    color:var(--gold);
+    border:1px solid var(--line);
+    padding:4px 11px;
+  }
+
+  .scope{
+    margin-top:36px;
+    padding:22px 24px;
+    border:1px solid var(--line);
+    font-size:14px;
+    color:var(--ink-dim);
+    max-width:620px;
+  }
+  .scope b{ color:var(--ink); font-weight:500; }
+
+  /* ---------- METHOD ---------- */
+
+  .method-list{ list-style:none; max-width:620px; }
+  .method-list li{
+    position:relative;
+    padding:0 0 0 20px;
+    margin-bottom:14px;
+    font-size:15px;
+    color:var(--ink-dim);
+  }
+  .method-list li::before{
+    content:"";
+    position:absolute;
+    left:0; top:12px;
+    width:8px; height:1px;
+    background:var(--scale);
+  }
+  .method-list b{ color:var(--ink); font-weight:500; }
+
+  .back-link{
+    display:inline-flex;
+    margin-top:36px;
+    font-family:'Nanum Myeongjo', serif;
+    font-size:clamp(20px, 3vw, 26px);
+    color:var(--ink);
+    text-decoration:none;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+    transition:border-color 0.25s ease, color 0.25s ease;
+  }
+  .back-link:hover{ color:var(--scale); border-color:var(--scale); }
+
+  footer{ padding:32px 0 48px; font-size:12.5px; color:var(--ink-faint); }
+  .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  /* ---------- RESPONSIVE ---------- */
+
+  @media (max-width:820px){
+    .duo{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width:720px){
+    .wrap{ padding:0 22px; }
+    section{ padding:72px 0; }
+    section.verdict{ padding:48px 0 64px; }
+    .section-grid{ grid-template-columns:1fr; gap:14px; }
+    .section-label{ padding-top:0; }
+    .pane{ padding:26px 20px 20px; }
+    .bar-row{ grid-template-columns:1fr 84px; gap:6px 12px; }
+    .bar-row .bar{ grid-column:1 / -1; grid-row:2; }
+    .trend-line{ grid-template-columns:64px 1fr 44px; }
+    .solution{ padding:28px 22px; }
+    .topbar .where{ display:none; }
+  }
+
+  .pct.wide{ font-size:24px; white-space:nowrap; }
+  .pct.wide small{ font-size:13px; }
+  .badge{ display:inline-block; font-size:12px; font-weight:700; padding:1px 9px; border:1px solid var(--line); background:#fff; color:var(--scale-dim); margin-right:6px; }
+  .badge.ok{ color:var(--green); border-color:var(--green); }
+  .badge.guess{ color:var(--ink-faint); }
+  .tbl{ width:100%; border-collapse:collapse; font-size:14.5px; margin-top:8px; }
+  .tbl th,.tbl td{ text-align:left; padding:10px 10px 10px 0; border-top:1px solid var(--line); vertical-align:top; }
+  .tbl th{ font-weight:700; color:var(--ink-faint); font-size:13px; }
+  .tbl tr:last-child td{ border-bottom:1px solid var(--line); }
+  .tl{ list-style:none; max-width:680px; }
+  .tl li{ display:grid; grid-template-columns:92px 1fr; gap:14px; padding:12px 0; border-top:1px solid var(--line); font-size:15px; }
+  .tl li:last-child{ border-bottom:1px solid var(--line); }
+  .tl .d{ font-family:'Nanum Myeongjo', serif; font-weight:700; color:var(--scale-dim); }
+  .src{ list-style:none; font-size:13.5px; color:var(--ink-dim); max-width:720px; }
+  .src li{ padding:6px 0; border-top:1px solid var(--line); }
+  .src a{ color:var(--scale); }
+  .scroll-x{ overflow-x:auto; }
+  @media (max-width:560px){ .tl li{ grid-template-columns:1fr; gap:2px; } .tbl{ font-size:13.5px; } }
+
+  /* ---------- 이 보고서 전용 ---------- */
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+    margin-bottom:22px;
+  }
+  .stat{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:22px 20px 18px;
+  }
+  .stat::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:3px; height:100%;
+    background:linear-gradient(180deg, var(--scale), var(--scale-dim));
+  }
+  .stat .k{ font-size:12.5px; color:var(--ink-faint); margin-bottom:8px; }
+  .stat .v{
+    font-family:'Nanum Myeongjo', serif;
+    font-weight:800;
+    font-size:34px;
+    line-height:1;
+    color:var(--ink);
+  }
+  .stat .v small{ font-size:16px; font-weight:700; margin-left:2px; }
+  .stat .d{ font-size:12.5px; color:var(--ink-dim); margin-top:10px; line-height:1.5; }
+  .stat .badge{ margin-top:10px; }
+
+  .bar > i.hl{ background:var(--scale); }
+  .bar > i.mute{ background:var(--rust-dim); }
+  .bar > i.est{ background:repeating-linear-gradient(135deg, var(--rust-dim) 0 4px, #C9D0D8 4px 8px); }
+  .bar-row.me .bar-label{ font-weight:700; }
+
+  .lc{ margin:8px 0 0; }
+  .lc svg{ width:100%; min-width:600px; height:auto; display:block; }
+  .lc .g{ stroke:var(--line); stroke-width:1; stroke-dasharray:3 4; }
+  .lc .ax{ font-size:11px; fill:#5B6670; font-family:'Noto Sans KR',sans-serif; }
+  .lc .ann{ font-size:11.5px; fill:var(--ink-dim); font-family:'Noto Sans KR',sans-serif; }
+  .lc .ann b, .lc .annb{ font-weight:700; fill:var(--ink); }
+  .lc .pt{ cursor:default; }
+  .lc .pt:hover{ stroke-width:4; }
+  .legend{ display:flex; flex-wrap:wrap; gap:6px 22px; font-size:13px; color:var(--ink-dim); margin:4px 0 6px; }
+  .legend span{ display:inline-flex; align-items:center; gap:8px; }
+  .legend svg{ width:30px; height:12px; min-width:0; }
+
+  .section-grid > div{ min-width:0; }
+  .note{ font-size:13px; color:var(--ink-faint); margin-top:12px; max-width:640px; }
+
+  @media (max-width:820px){
+    .stats{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="이동">
+    <div class="wrap">
+      <a href="/#project">포트폴리오로 돌아가기</a>
+      <span class="where">프로젝트 / 도깨비의세계 출시 초기 흥행 분석</span>
+    </div>
+  </nav>
+
+  <main>
+
+  <section class="verdict" id="conclusion">
+    <div class="wrap">
+      <div class="eyebrow"><span class="rule"></span>한국 시장 · 보도와 순위 자료 조사 · 기준 2026.11.05 전후</div>
+      <h1>도깨비의세계<br>흥행 분석</h1>
+
+      <p class="lede">11월 5일 한국 매출 순위는 구글 플레이 1위, 애플 앱스토어 3위 밖(11/3 6위)이었습니다. 인기는 ① 부담이 낮은 BM ② 출시 전에 몰아 쓴 광고 ③ 20대·여성까지 넓힌 이용자층에서 나왔습니다.</p>
+      <p class="lede-sub">구글에서는 독주했고 애플에서는 약했습니다. 적게 쓰는 이용자를 많이 모아 매출 1위를 만든 구조입니다.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k">구글 플레이 매출 · 11/5</div>
+          <div class="v">1<small>위</small></div>
+          <div class="d">10/13부터 19일 연속 1위였고, 11/5 10:13 실시간 순위에서도 1위였습니다</div>
+          <span class="badge ok">확인됨</span>
+        </div>
+        <div class="stat">
+          <div class="k">애플 앱스토어 매출 · 11/3</div>
+          <div class="v">6<small>위</small></div>
+          <div class="d">11/5 10:13 기준으로는 상위 3위 안에 없었고, 11/10에는 10위 밖이었습니다</div>
+          <span class="badge ok">확인됨</span>
+        </div>
+        <div class="stat">
+          <div class="k">주간 통합 매출 · 11월 1주차</div>
+          <div class="v">1<small>위</small></div>
+          <div class="d">구글·애플·원스토어 합산 기준으로 10월 3주차부터 7주 연속 1위였습니다</div>
+          <span class="badge ok">확인됨</span>
+        </div>
+        <div class="stat">
+          <div class="k">출시 30일 다운로드</div>
+          <div class="v">100<small>만</small></div>
+          <div class="d">10/8~11/6 국내 모바일 게임 다운로드 1위였습니다</div>
+          <span class="badge">센서타워 추정</span>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div class="pane pane-pos">
+          <h2>인기 요인 3가지</h2>
+          <div class="pane-sub">수치 근거가 있는 순서</div>
+          <ol class="rows">
+            <li>
+              <span class="rank">1</span>
+              <div><div class="name">부담이 낮은 BM</div><div class="desc">다운로드당 매출 약 35달러로 경쟁 MMORPG(101~147달러)의 4분의 1 수준입니다</div></div>
+            </li>
+            <li>
+              <span class="rank">2</span>
+              <div><div class="name">출시 전에 몰아 쓴 광고</div><div class="desc">다운로드의 36%가 유료 광고로 들어왔고, 광고 영상은 6일 만에 조회수 1천만을 넘었습니다</div></div>
+            </li>
+            <li>
+              <span class="rank">3</span>
+              <div><div class="name">넓어진 이용자층</div><div class="desc">첫 7일 이용자 중 20대가 51%, 여성이 26%입니다. 경쟁작 3종은 남성이 83~87%였습니다</div></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="pane pane-neg">
+          <h2>같이 봐야 할 것</h2>
+          <div class="pane-sub">흥행을 받쳐 준 요소와 흔들린 지점</div>
+          <ol class="rows">
+            <li>
+              <span class="rank">4</span>
+              <div><div class="name"><a href="#cause-ip" style="text-decoration:none">원작 IP와 한국 설화 세계관</a></div><div class="desc">네이버 웹툰 ‘멸귀수도전’의 300년 전 이야기입니다</div></div>
+            </li>
+            <li>
+              <span class="rank">5</span>
+              <div><div class="name"><a href="#cause-ops" style="text-decoration:none">잦은 소통과 빠른 개편</a></div><div class="desc">출시 한 달 동안 소통 방송 약 15회, 큰 개편 4번이 있었습니다</div></div>
+            </li>
+            <li>
+              <span class="rank">6</span>
+              <div><div class="name"><a href="#risk" style="text-decoration:none">11/6 이후의 흔들림</a></div><div class="desc">구글 2위로 내려가고 패키지 판매 논란으로 사과했지만, 11/18 개편 뒤 양대 마켓 1위가 됐습니다</div></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <p class="duo-note">순위는 모두 한국 시장의 매출 순위입니다. 11월의 인기(무료 다운로드) 순위는 공개 자료를 찾지 못해 출시 30일 다운로드 추정치로 대신했습니다.</p>
+    </div>
+  </section>
+
+  <section id="rank">
+    <div class="wrap section-grid">
+      <div class="section-label">순위</div>
+      <div>
+        <h2 class="section-title">11월 5일 전후 순위 흐름</h2>
+        <p class="section-lead">위로 갈수록 순위가 높습니다. 실선은 연속으로 확인된 구간이고, 점선은 사이 값을 확인하지 못한 구간입니다. 빈 점은 출처가 하나뿐이거나 날짜가 불분명한 추정값입니다. 점에 마우스를 올리면 출처가 보입니다.</p>
+
+        <figure class="chart lc" aria-labelledby="lc-cap">
+          <div class="chart-head"><div class="chart-title" id="lc-cap">한국 매출 순위 · 10/8 출시 ~ 11/24</div><div class="chart-n">모바일인덱스 인용 보도 기준</div></div>
+          <div class="legend">
+            <span><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="0" y1="6" x2="30" y2="6" stroke="#2563EB" stroke-width="2"/><circle cx="15" cy="6" r="4" fill="#2563EB"/></svg>구글 플레이</span>
+            <span><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="0" y1="6" x2="30" y2="6" stroke="#0F6B45" stroke-width="2"/><rect x="11" y="2" width="8" height="8" fill="#0F6B45"/></svg>애플 앱스토어</span>
+            <span><svg viewBox="0 0 30 12" aria-hidden="true"><line x1="0" y1="6" x2="30" y2="6" stroke="#5B6670" stroke-width="2" stroke-dasharray="4 4"/></svg>사이 값 확인 안 됨</span>
+          </div>
+          <div class="scroll-x">
+          <svg viewBox="0 0 680 290" role="img" aria-label="구글 플레이는 10/13부터 11/5까지 1위, 11/6~11/10 2위, 11/12 이후 1위. 애플 앱스토어는 11/3 6위, 11/10 10위 밖, 11/18 1위.">
+            <!-- 11/5 강조 띠 -->
+            <rect x="402" y="22" width="20" height="240" fill="#2563EB" opacity="0.08"/>
+
+            <!-- 가로 눈금 (순위) -->
+            <g>
+              <line class="g" x1="48" y1="30" x2="664" y2="30"/>
+              <line class="g" x1="48" y1="52" x2="664" y2="52"/>
+              <line class="g" x1="48" y1="96" x2="664" y2="96"/>
+              <line class="g" x1="48" y1="140" x2="664" y2="140"/>
+              <line class="g" x1="48" y1="184" x2="664" y2="184"/>
+              <line class="g" x1="48" y1="228" x2="664" y2="228"/>
+              <line class="g" x1="48" y1="250" x2="664" y2="250"/>
+              <text class="ax" x="40" y="34" text-anchor="end">1위</text>
+              <text class="ax" x="40" y="56" text-anchor="end">2위</text>
+              <text class="ax" x="40" y="100" text-anchor="end">4위</text>
+              <text class="ax" x="40" y="144" text-anchor="end">6위</text>
+              <text class="ax" x="40" y="188" text-anchor="end">8위</text>
+              <text class="ax" x="40" y="232" text-anchor="end">10위</text>
+              <text class="ax" x="40" y="254" text-anchor="end">10위 밖</text>
+            </g>
+
+            <!-- 세로 눈금 (날짜) -->
+            <g>
+              <text class="ax" x="48" y="280" text-anchor="middle">10/8</text>
+              <text class="ax" x="139" y="280" text-anchor="middle">10/15</text>
+              <text class="ax" x="230" y="280" text-anchor="middle">10/22</text>
+              <text class="ax" x="321" y="280" text-anchor="middle">10/29</text>
+              <text class="ax annb" x="412" y="280" text-anchor="middle">11/5</text>
+              <text class="ax" x="503" y="280" text-anchor="middle">11/12</text>
+              <text class="ax" x="594" y="280" text-anchor="middle">11/19</text>
+            </g>
+
+            <!-- 주석 -->
+            <text class="ann" x="48" y="18">10/8 출시</text>
+            <text class="ann" x="230" y="18" text-anchor="middle">구글 19일 연속 1위</text>
+            <text class="ann" x="432" y="74">11/6 니케 1위 → 2위</text>
+            <text class="ann" x="581" y="18" text-anchor="middle">11/18 도술 개편 · 양대 1위</text>
+
+            <!-- 애플 앱스토어 -->
+            <polyline points="100,52 113,96 386,140 477,250 581,30" fill="none" stroke="#0F6B45" stroke-width="2" stroke-dasharray="5 5"/>
+            <polyline points="581,30 594,30" fill="none" stroke="#0F6B45" stroke-width="2"/>
+            <g stroke="#FFFFFF" stroke-width="2">
+              <rect class="pt" x="95" y="47" width="10" height="10" fill="#FFFFFF" stroke="#0F6B45"><title>애플 2위 · 10/11~12 무렵, 날짜 미상 (추정)</title></rect>
+              <rect class="pt" x="108" y="91" width="10" height="10" fill="#FFFFFF" stroke="#0F6B45"><title>애플 4위 · 10/13, 검색 요약에서만 확인 (추정)</title></rect>
+              <rect class="pt" x="381" y="135" width="10" height="10" fill="#0F6B45"><title>애플 6위 · 11/3 (확인됨)</title></rect>
+              <rect class="pt" x="472" y="245" width="10" height="10" fill="#0F6B45"><title>애플 10위 밖 · 11/10 (확인됨)</title></rect>
+              <rect class="pt" x="576" y="25" width="10" height="10" fill="#0F6B45"><title>애플 1위 · 11/18 (확인됨)</title></rect>
+              <rect class="pt" x="589" y="25" width="10" height="10" fill="#0F6B45"><title>애플 1위 · 11/19 (확인됨)</title></rect>
+            </g>
+            <text class="ann" x="398" y="158">11/3 6위</text>
+            <text class="ann" x="488" y="246">11/10 10위 밖</text>
+
+            <!-- 구글 플레이 -->
+            <polyline points="87,52 113,30 347,30 386,30 412,30 425,52 464,52 477,52 503,30 555,30 581,30 659,30" fill="none" stroke="#2563EB" stroke-width="2"/>
+            <g stroke="#FFFFFF" stroke-width="2" fill="#2563EB">
+              <circle class="pt" cx="87" cy="52" r="5"><title>구글 2위 · 10/11 (확인됨)</title></circle>
+              <circle class="pt" cx="113" cy="30" r="5"><title>구글 1위 · 10/13, 이후 19일 연속 (확인됨)</title></circle>
+              <circle class="pt" cx="386" cy="30" r="5"><title>구글 1위 · 11/3 (확인됨)</title></circle>
+              <circle class="pt" cx="412" cy="30" r="6.5"><title>구글 1위 · 11/5 10:13 모바일인덱스 실시간 (확인됨)</title></circle>
+              <circle class="pt" cx="425" cy="52" r="5"><title>구글 2위 · 11/6, 니케 1위 (확인됨)</title></circle>
+              <circle class="pt" cx="464" cy="52" r="5"><title>구글 2위 · 11/9 (확인됨)</title></circle>
+              <circle class="pt" cx="477" cy="52" r="5"><title>구글 2위 · 11/10 (확인됨)</title></circle>
+              <circle class="pt" cx="503" cy="30" r="5"><title>구글 1위 복귀 · 11/12 (확인됨)</title></circle>
+              <circle class="pt" cx="555" cy="30" r="5"><title>구글 1위 · 11/16 (확인됨)</title></circle>
+              <circle class="pt" cx="581" cy="30" r="5"><title>구글 1위 · 11/18 (확인됨)</title></circle>
+              <circle class="pt" cx="659" cy="30" r="5"><title>구글 1위 · 11/24 (확인됨)</title></circle>
+            </g>
+          </svg>
+          </div>
+        </figure>
+        <p class="note">애플의 10/13~11/3 구간은 10/27에 상위 3위 밖이었다는 것만 확인되어 점선으로 이었습니다. 11/5 애플 순위는 상위 3위(리니지M · 와일드 리프트 · WOS) 안에 없었다는 것까지만 확인됩니다.</p>
+
+        <h3 style="font-size:17px;margin-top:40px">11/5 전후 날짜별 순위</h3>
+        <div class="scroll-x">
+        <table class="tbl">
+          <tr><th>날짜</th><th>구글 플레이</th><th>애플 앱스토어</th><th>근거</th></tr>
+          <tr><td>10/8</td><td>인기 1위</td><td>인기 1위 (사전 다운로드 때)</td><td><span class="badge ok">확인됨</span></td></tr>
+          <tr><td>10/13~31</td><td>매출 1위 (19일 연속)</td><td>4위 (10/13)</td><td><span class="badge ok">확인됨</span> 애플은 <span class="badge guess">추정</span></td></tr>
+          <tr><td>11/3</td><td>1위</td><td>6위</td><td><span class="badge ok">확인됨</span></td></tr>
+          <tr><td><b>11/5</b></td><td><b>1위</b> (10:13 실시간)</td><td><b>3위 밖</b></td><td><span class="badge ok">확인됨</span></td></tr>
+          <tr><td>11/6</td><td>2위 (니케 1위)</td><td>자료 없음</td><td><span class="badge ok">확인됨</span></td></tr>
+          <tr><td>11/10</td><td>2위</td><td>10위 밖</td><td><span class="badge ok">확인됨</span></td></tr>
+          <tr><td>11/12</td><td>1위 복귀</td><td>자료 없음</td><td><span class="badge ok">확인됨</span></td></tr>
+          <tr><td>11/18~19</td><td>1위</td><td>1위</td><td><span class="badge ok">확인됨</span></td></tr>
+        </table>
+        </div>
+
+        <h3 style="font-size:17px;margin-top:40px">주간 통합 매출 순위</h3>
+        <p class="section-lead" style="margin-bottom:12px">구글 · 애플 · 원스토어 합산(모바일인덱스) 기준입니다. 애플에서 약했어도 합산으로는 7주 내내 1위였습니다.</p>
+        <div class="scroll-x">
+        <table class="tbl">
+          <tr><th>주차</th><th>1위</th><th>2위</th><th>3위</th></tr>
+          <tr><td>10월 5주차 (10/26~11/1)</td><td><b>도깨비의세계</b></td><td>WOS</td><td>제우스: 오만의 신</td></tr>
+          <tr><td>11월 1주차 (11/2~8)</td><td><b>도깨비의세계</b></td><td>리니지M</td><td>승리의 여신: 니케</td></tr>
+          <tr><td>11월 3주차 (11/16~22)</td><td><b>도깨비의세계</b></td><td>제우스: 오만의 신</td><td>승리의 여신: 니케</td></tr>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="causes">
+    <div class="wrap section-grid">
+      <div class="section-label">인기 요인</div>
+      <div>
+        <h2 class="section-title">왜 인기가 있었나</h2>
+        <p class="section-lead">근거 수준을 표시했습니다. <span class="badge ok">확인됨</span>은 여러 보도가 같은 사실을 전하는 경우, <span class="badge">가능성 높음</span>은 사실에서 이어지는 합리적 해석, <span class="badge guess">추정</span>은 직접 근거가 없는 해석입니다. 회색 막대는 비교용 경쟁작입니다.</p>
+
+        <article class="solution" id="cause-bm">
+          <div class="solution-status"><span class="dot"></span>요인 1 · 가장 근거가 많음</div>
+          <h3>부담이 낮은 BM</h3>
+          <p class="problem"><span class="badge ok">확인됨</span>BM 구성 · <span class="badge">가능성 높음</span>넓은 이용자층의 원인</p>
+
+          <div class="chart" style="margin-bottom:28px">
+            <div class="chart-head"><div class="chart-title">출시 30일 다운로드</div><div class="chart-n">센서타워 추정 · 국내</div></div>
+            <div class="bar-row me" title="약 100만 건 · 센서타워"><div class="bar-label">도깨비의세계</div><div class="bar"><i class="hl" style="--w:100%"></i></div><div class="bar-val"><b>약 100만</b></div></div>
+            <div class="bar-row" title="도깨비의세계의 약 3분의 1 · 배수로 환산"><div class="bar-label">솔: 인챈트</div><div class="bar"><i class="est" style="--w:33%"></i></div><div class="bar-val"><b>약 33만</b></div></div>
+            <div class="bar-row" title="도깨비의세계의 약 5분의 1 · 배수로 환산"><div class="bar-label">제우스: 오만의 신</div><div class="bar"><i class="est" style="--w:20%"></i></div><div class="bar-val"><b>약 20만</b></div></div>
+          </div>
+
+          <div class="chart">
+            <div class="chart-head"><div class="chart-title">다운로드당 매출</div><div class="chart-n">출시 30일 · 센서타워 추정 · 달러</div></div>
+            <div class="bar-row me" title="약 35달러"><div class="bar-label">도깨비의세계</div><div class="bar"><i class="hl" style="--w:24%"></i></div><div class="bar-val"><b>약 35달러</b></div></div>
+            <div class="bar-row" title="약 101달러"><div class="bar-label">솔: 인챈트</div><div class="bar"><i class="mute" style="--w:69%"></i></div><div class="bar-val"><b>약 101달러</b></div></div>
+            <div class="bar-row" title="약 147달러"><div class="bar-label">제우스: 오만의 신</div><div class="bar"><i class="mute" style="--w:100%"></i></div><div class="bar-val"><b>약 147달러</b></div></div>
+          </div>
+          <p class="note">경쟁작 다운로드 수는 보도의 “약 3배 · 약 5배”를 역산한 값이라 빗금으로 표시했습니다.</p>
+
+          <div class="label" style="margin-top:22px">근거</div>
+          <ul>
+            <li>고가 확률형 상품 대신 외형만 바꾸는 의복과 탈것, 전투 멤버십을 팔고, 사냥으로 번 금전을 거래소에서 쓸 수 있습니다. 보도는 이를 ‘착한 BM’으로 부릅니다.</li>
+            <li>다운로드는 경쟁 MMORPG의 3~5배인데 다운로드당 매출은 4분의 1 수준입니다. <b>한 사람이 많이 쓰는 구조가 아니라 많은 사람이 조금씩 쓰는 구조</b>입니다.</li>
+          </ul>
+          <div class="label">해석</div>
+          <ul>
+            <li>과금 부담이 낮다는 인식이 퍼지면서 MMORPG를 하지 않던 이용자도 들어왔다고 볼 수 있습니다. 다만 BM 인식과 유입 사이의 인과를 직접 보여 주는 자료는 없습니다.</li>
+          </ul>
+        </article>
+
+        <article class="solution" id="cause-ad">
+          <div class="solution-status"><span class="dot"></span>요인 2</div>
+          <h3>출시 전에 몰아 쓴 광고</h3>
+          <p class="problem"><span class="badge">센서타워 추정</span>광고 유입 비중 · <span class="badge ok">확인됨</span>광고 영상 조회수</p>
+
+          <div class="chart">
+            <div class="chart-head"><div class="chart-title">유튜브 광고: 쓴 돈보다 많이 보였다</div><div class="chart-n">전체 광고 대비 비중</div></div>
+            <div class="bar-row" title="광고비 중 유튜브 12%"><div class="bar-label">유튜브 광고비 비중</div><div class="bar"><i class="mute" style="--w:12%"></i></div><div class="bar-val"><b>12%</b></div></div>
+            <div class="bar-row me" title="광고 노출 중 유튜브 28%"><div class="bar-label">유튜브 노출 비중</div><div class="bar"><i class="hl" style="--w:28%"></i></div><div class="bar-val"><b>28%</b></div></div>
+            <div class="bar-row me" title="다운로드 중 유료 디스플레이 광고 유입 36%"><div class="bar-label">광고로 들어온 다운로드</div><div class="bar"><i class="hl" style="--w:36%"></i></div><div class="bar-val"><b>36%</b></div></div>
+          </div>
+
+          <div class="label" style="margin-top:22px">근거</div>
+          <ul>
+            <li>광고는 6월 말에 시작해 8월 중순에 늘었고, 출시 직전인 10월 초에 노출이 가장 많았습니다.</li>
+            <li>배우 박지훈이 나온 광고 ‘반란’은 공개 6일 만에 조회수 1천만을 넘었습니다.</li>
+            <li>캐릭터명 선점은 1차가 약 1시간, 2차가 약 5시간 만에 마감되었습니다.</li>
+          </ul>
+          <div class="label">해석</div>
+          <ul>
+            <li>출시 당일 양대 마켓 인기 1위는 이렇게 출시 직전에 모은 관심이 한꺼번에 다운로드로 바뀐 결과로 보입니다. 사전예약자 수는 공식 발표를 찾지 못했습니다.</li>
+          </ul>
+        </article>
+
+        <article class="solution" id="cause-user">
+          <div class="solution-status"><span class="dot"></span>요인 3</div>
+          <h3>20대 · 여성까지 넓어진 이용자층</h3>
+          <p class="problem"><span class="badge">가능성 높음</span>한 매체 보도이며 원 출처가 밝혀져 있지 않습니다</p>
+
+          <div class="chart">
+            <div class="chart-head"><div class="chart-title">출시 첫 7일 이용자 중 여성 비중</div><div class="chart-n">게임뷰 보도</div></div>
+            <div class="bar-row me" title="여성 26%"><div class="bar-label">도깨비의세계</div><div class="bar"><i class="hl" style="--w:26%"></i></div><div class="bar-val"><b>26%</b></div></div>
+            <div class="bar-row" title="남성 83~87% → 여성 13~17%"><div class="bar-label">같은 시기 경쟁작 3종</div><div class="bar"><i class="mute" style="--w:17%"></i></div><div class="bar-val"><b>13~17%</b></div></div>
+          </div>
+
+          <div class="label" style="margin-top:22px">근거</div>
+          <ul>
+            <li>첫 7일 이용자 중 <b>20대가 51%</b>였습니다. 같은 시기 경쟁작 3종은 남성 비중이 83~87%였습니다.</li>
+            <li>2D 도트 캐릭터와 3D 배경을 섞은 그래픽, 직업 없이 ‘도술’을 조합하는 전투로 기존 MMORPG와 다른 인상을 줍니다.</li>
+          </ul>
+          <div class="label">해석</div>
+          <ul>
+            <li>요인 1의 낮은 과금 부담과 요인 2의 광고가 기존 MMORPG 이용자가 아닌 층까지 닿았다는 뜻으로 읽힙니다. 10월 국내 MAU는 9위로, 매출 1위에 비해 이용자 수 순위는 낮았습니다.</li>
+          </ul>
+        </article>
+
+        <article class="solution" id="cause-ip">
+          <div class="solution-status"><span class="dot"></span>보조 요소</div>
+          <h3>원작 IP와 한국 설화 세계관</h3>
+          <p class="problem"><span class="badge ok">확인됨</span>IP 내용 · <span class="badge guess">추정</span>흥행에 준 영향의 크기</p>
+          <ul>
+            <li>네이버 웹소설 · 웹툰 ‘멸귀수도전’이 원작이고, 게임은 원작보다 약 300년 앞선 시대를 다룹니다.</li>
+            <li>도깨비와 도술이라는 한국 설화 소재를 씁니다. 원작 독자가 얼마나 유입됐는지 보여 주는 수치는 찾지 못했습니다.</li>
+          </ul>
+        </article>
+
+        <article class="solution" id="cause-ops">
+          <div class="solution-status"><span class="dot"></span>보조 요소</div>
+          <h3>잦은 소통과 빠른 개편</h3>
+          <p class="problem"><span class="badge ok">확인됨</span>일정 · <span class="badge">가능성 높음</span>순위 유지에 기여</p>
+          <ul class="tl" style="margin-bottom:14px">
+            <li><span class="d">10/21</span><span>도술 성능 조정, 강화 · 돌파 초기화</span></li>
+            <li><span class="d">10/27·30</span><span>소통 방송을 거쳐 사냥터 개편</span></li>
+            <li><span class="d">11/4</span><span>최대 9,000명 서버 대항전 ‘차원 점령전’ 추가</span></li>
+            <li><span class="d">11/18</span><span>도술 개선(요령서 통합, 초기화 · 돌파 이전, 천장 도입). 같은 날 양대 마켓 매출 1위, 대한민국 게임대상 우수상</span></li>
+          </ul>
+          <ul>
+            <li>출시 한 달 동안 소통 방송을 약 15회 열었습니다. 불만이 나온 부분을 방송에서 먼저 설명하고 개편으로 이어 가는 흐름입니다.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="wrap section-grid">
+      <div class="section-label">리스크</div>
+      <div>
+        <h2 class="section-title">흥행이 흔들린 지점</h2>
+        <div class="finding">
+          <h3>11/6~11/10 구글 2위, 애플 10위 밖</h3>
+          <p><span class="badge ok">확인됨</span>11/6 니케가 구글 1위에 오르면서 도깨비의세계는 2위로 내려갔고, 11/10 애플에서는 상위 10위 밖이었습니다. 11/12 구글 1위를 되찾았고 <b>11/18 도술 개편 당일 양대 마켓 1위</b>에 올랐습니다.</p>
+        </div>
+        <div class="finding">
+          <h3>패키지 판매 논란과 사과</h3>
+          <p><span class="badge ok">확인됨</span>운영진이 요혼석 패키지 판매를 급하게 늘린 일에 대해 사과하고 추가 판매를 당분간 멈췄습니다. ‘착한 BM’이 흥행의 첫 번째 이유였던 만큼, <b>이 인식이 흔들리면 요인 1이 그대로 약점이 됩니다</b>.</p>
+        </div>
+        <div class="finding">
+          <h3>“BM 마케팅이 재미보다 앞섰다”는 비판</h3>
+          <p><span class="badge guess">추정</span>이런 취지의 비판 기사가 있다는 보도는 확인했지만 원문은 읽지 못했습니다. 그래서 내용을 근거로 쓰지 않고 존재만 적었습니다.</p>
+        </div>
+        <div class="finding">
+          <h3>애플에서는 상대적으로 약했다</h3>
+          <p><span class="badge ok">확인됨</span>구글이 19일 연속 1위였던 기간에 애플은 10/27 상위 3위 밖, 11/3 6위였습니다. <span class="badge guess">추정</span>애플은 리니지M 같은 기존 고과금 게임의 비중이 크고, 다운로드당 매출이 낮은 구조라 애플에서 덜 드러났을 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="next">
+    <div class="wrap section-grid">
+      <div class="section-label">시사점</div>
+      <div>
+        <h2 class="section-title">운영으로 할 수 있는 것</h2>
+        <p class="section-lead">BM 구조나 게임 시스템은 바꾸지 않고, 운영과 이벤트 수준에서 바로 할 수 있는 제안만 담았습니다.</p>
+
+        <article class="solution">
+          <div class="solution-status"><span class="dot"></span>제안 1 · 리스크 ‘패키지 판매 논란’ 대응</div>
+          <h3>판매 일정과 수량을 먼저 알리기</h3>
+          <p class="problem">‘착한 BM’ 인식을 지키는 것이 흥행 유지의 핵심입니다.</p>
+          <ul>
+            <li>새 패키지는 <b>소통 방송에서 판매 기간과 수량을 미리 공개</b>하고 출시합니다.</li>
+            <li>판매량을 늘려야 할 때도 공지와 사유를 먼저 내고 바꿉니다.</li>
+          </ul>
+        </article>
+
+        <article class="solution">
+          <div class="solution-status"><span class="dot"></span>제안 2 · 리스크 ‘11/6 순위 하락’ 대응</div>
+          <h3>경쟁작 대형 업데이트 주간에 맞춘 이벤트 배치</h3>
+          <p class="problem">11/6 하락은 경쟁작의 대형 업데이트와 겹친 시점에 나왔습니다.</p>
+          <ul>
+            <li>주요 경쟁작의 업데이트 예고 일정을 미리 모아 두고, 그 주간에 <b>접속 · 출석 이벤트를 배치</b>해 이용자가 빠지지 않게 합니다.</li>
+            <li>11/18처럼 큰 개편은 경쟁작 업데이트가 없는 주에 내서 효과를 온전히 받습니다.</li>
+          </ul>
+        </article>
+
+        <article class="solution">
+          <div class="solution-status"><span class="dot"></span>제안 3 · 요인 3 ‘넓어진 이용자층’ 유지</div>
+          <h3>새로 들어온 이용자를 위한 이벤트</h3>
+          <p class="problem">MMORPG가 처음인 20대 · 여성 이용자는 성장 구간에서 이탈하기 쉽습니다.</p>
+          <ul>
+            <li>외형 꾸미기 콘테스트처럼 <b>전투력과 상관없이 참여할 수 있는 이벤트</b>를 정기적으로 엽니다.</li>
+            <li>소통 방송에 초보자용 코너를 넣어 성장 막힘 구간을 직접 안내합니다.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap section-grid">
+      <div class="section-label">방법과 한계</div>
+      <div>
+        <h2 class="section-title">이 보고서를 읽을 때 알아둘 것</h2>
+        <ul class="method-list">
+          <li><b>방법</b> 출시(10/8)부터 11월 말까지의 보도 약 25건과 모바일인덱스 실시간 순위(11/5 10:13)를 읽고 순위 수치와 인기 요인을 가려냈습니다. 직접 수집한 데이터는 없습니다.</li>
+          <li><b>범위</b> 한국 시장 자료만 썼습니다. 글로벌 출시는 2027년 2분기 예정이라 해외는 다루지 않았습니다.</li>
+          <li><b>11/5 애플 순위</b> 11/5 10:13 상위 3위 안에 없었다는 것만 확인했습니다. 정확한 순위는 찾지 못해 결론 카드에는 11/3 6위를 썼습니다.</li>
+          <li><b>인기 순위</b> 11월의 인기(무료 다운로드) 순위는 공개 자료가 없어 출시 30일 다운로드 추정치로 대신했습니다.</li>
+          <li><b>엇갈리는 수치</b> 센서타워 30일 매출을 전한 기사 한 건이 같은 글 안에서 ‘국내 1위’와 ‘제우스에 이어 2위’를 함께 씁니다. 모바일인덱스 10월 월간 매출 추정은 제우스 374억 원, 도깨비의세계 269억 원(2위)입니다. 그래서 매출 총액 순위는 <b>출처에 따라 1~2위</b>로 보고 결론에서는 쓰지 않았습니다.</li>
+          <li><b>추정치</b> 센서타워 수치는 외부 추정입니다. 카카오게임즈는 실제 매출을 공개하지 않았습니다. 이용자층 수치는 한 매체 보도이고 원 출처가 밝혀져 있지 않습니다.</li>
+          <li><b>순위의 의미</b> 매출 순위는 상대적인 값이라 같은 기간 다른 게임의 업데이트나 부진이 섞입니다.</li>
+        </ul>
+
+        <h3 style="font-size:17px;margin-top:36px">참고한 자료</h3>
+        <ul class="src">
+          <li>모바일인덱스(아이지에이웍스), 구글 플레이 · 애플 앱스토어 한국 게임 매출 실시간 순위, 11/5 10:13 확인 · <a href="https://www.mobileindex.com/mi-chart/realtime-rank?type=game&amp;country=kr&amp;chart=grossing&amp;market=google" target="_blank" rel="noopener">링크</a></li>
+          <li>청년일보, 센서타워 출시 30일 매출 · 다운로드 · 광고 분석 · <a href="https://www.youthdaily.co.kr/news/article.html?no=229800" target="_blank" rel="noopener">링크</a></li>
+          <li>게임뷰, 주간 통합 매출 순위 · 이용자층 · 운영 관련 보도 · <a href="https://www.gamevu.co.kr/news/articleView.html?idxno=61796" target="_blank" rel="noopener">1</a> · <a href="https://www.gamevu.co.kr/news/articleView.html?idxno=61997" target="_blank" rel="noopener">2</a> · <a href="https://www.gamevu.co.kr/news/articleView.html?idxno=62197" target="_blank" rel="noopener">3</a> · <a href="https://www.gamevu.co.kr/news/articleView.html?idxno=62553" target="_blank" rel="noopener">4</a> · <a href="https://www.gamevu.co.kr/news/articleView.html?idxno=62578" target="_blank" rel="noopener">5</a> · <a href="https://www.gamevu.co.kr/news/articleView.html?idxno=62707" target="_blank" rel="noopener">6</a></li>
+          <li>테크M, 매출 순위 · 10월 MAU 보도 · <a href="https://www.techm.kr/news/articleView.html?idxno=157108" target="_blank" rel="noopener">1</a> · <a href="https://www.techm.kr/news/articleView.html?idxno=157375" target="_blank" rel="noopener">2</a></li>
+          <li>디지털데일리, 출시 · 사전 다운로드 · 순위 보도 · <a href="https://www.ddaily.co.kr/page/view/2026100617533124995" target="_blank" rel="noopener">1</a> · <a href="https://www.ddaily.co.kr/page/view/2026100817411637762" target="_blank" rel="noopener">2</a> · <a href="https://www.ddaily.co.kr/page/view/2026101309492376920" target="_blank" rel="noopener">3</a> · <a href="https://www.ddaily.co.kr/page/view/2026081317292538567" target="_blank" rel="noopener">4</a> · <a href="https://www.ddaily.co.kr/page/view/2026060814365232100" target="_blank" rel="noopener">5</a></li>
+          <li>월요신문, 매출 순위 보도 · <a href="https://www.wolyo.co.kr/news/articleView.html?idxno=318911" target="_blank" rel="noopener">1</a> · <a href="https://www.wolyo.co.kr/news/articleView.html?idxno=319280" target="_blank" rel="noopener">2</a> · <a href="https://www.wolyo.co.kr/news/articleView.html?idxno=320232" target="_blank" rel="noopener">3</a></li>
+          <li>게임메카, 사전 다운로드 순위 · 인기순위 보도 · <a href="https://www.gamemeca.com/view.php?gid=1782924" target="_blank" rel="noopener">1</a> · <a href="https://www.gamemeca.com/en/view.php?gid=1781623" target="_blank" rel="noopener">2</a> · <a href="https://www.gamemeca.com/en/view.php?gid=1779725" target="_blank" rel="noopener">3</a></li>
+          <li>더게임스데일리 · <a href="https://www.tgdaily.co.kr/news/articleView.html?idxno=407847" target="_blank" rel="noopener">링크</a> / 인벤 · <a href="https://www.inven.co.kr/webzine/news/?news=323563" target="_blank" rel="noopener">링크</a> / 위키트리 · <a href="https://www.wikitree.co.kr/articles/1176115" target="_blank" rel="noopener">링크</a> / 서울경제TV · <a href="https://www.sentv.co.kr/article/view/sentv202611190038" target="_blank" rel="noopener">링크</a> / 데일리안 · <a href="https://www.dailian.co.kr/news/view/1714483" target="_blank" rel="noopener">링크</a> / 아시아타임즈 · <a href="https://www.asiatime.co.kr/article/20261113500091" target="_blank" rel="noopener">링크</a> / 머니투데이방송 · <a href="https://news.mtn.co.kr/article/2026101309100614158" target="_blank" rel="noopener">링크</a> / Inven Global · <a href="https://www.invenglobal.com/articles/27207/world-of-dokkaebi-hits-no-1-in-google-play-revenue-five-days-after-launch" target="_blank" rel="noopener">링크</a></li>
+        </ul>
+        <a class="back-link" href="/#project">포트폴리오로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>여승호 · ysh07081720@gmail.com</span>
+      <span>도깨비의세계 비공식 개인 분석</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var charts = document.querySelectorAll('.chart');
+    if(!('IntersectionObserver' in window)){
+      charts.forEach(function(c){ c.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:0.2 });
+    charts.forEach(function(c){ io.observe(c); });
+  })();
+</script>
+</body>
+</html>
